@@ -24,8 +24,8 @@ SuperDuperAI Corp. (a public benefit corporation), USA\\
 \maketitle
 
 \begin{abstract}
-AI-assisted cryptanalysis results reported in November 2026 renewed calls to retire weak
-cryptography. None of them factors an RSA key. The nearest one that bears on RSA is a theoretical
+AI-assisted cryptanalysis results reported in November 2026 drew attention back to weak
+cryptography~\cite{nextgov26}. None of them factors an RSA key. The nearest one that bears on RSA is a theoretical
 working paper that lowers the leading-order cost of factoring \emph{many} keys of one size after a
 shared precomputation. Such methods pay off only against a large public population of same-size
 keys of value. DomainKeys Identified Mail (DKIM) is one of the largest, and we measure it.
@@ -46,12 +46,12 @@ aggregate data are released.
 
 \section{Introduction}
 In November 2026 Google DeepMind reported AI-assisted results on 1024-bit RSA~\cite{fanfactories,modroots}
-and Anthropic reported theoretical results on the lattice problems under ML-KEM and
+and, as reported by Nextgov, Anthropic reported theoretical results on the lattice problems under ML-KEM and
 ML-DSA~\cite{nextgov26}. Neither factors an RSA key. The result that bears on RSA directly is
 DeepMind's working paper on
 \emph{fan factories}~\cite{fanfactories}, which lowers the per-key cost of factoring
 \emph{many} integers of one size. At 1024 bits, after a precomputation comparable to one
-general number field sieve (GNFS) run, each further integer costs about $1/58$ of a GNFS run,
+general number field sieve (GNFS) run, each further integer costs about $1/58.5$ of a GNFS run,
 so $M$ targets cost about $1+M/58.5$ runs. These are leading-order estimates: the authors write
 that they ``indicate the size of an improvement but do not predict running times'', and that the
 results ``do not threaten deployed cryptosystems today that are based on 2048-bit and larger RSA''~\cite{fanfactories}. One GNFS run at 1024 bits is itself estimated at
@@ -95,7 +95,7 @@ since been factored and used to forge mail that passed DMARC~\cite{sidn25,raams2
 not new either: Wang et al.\ found 66.9\% of domains in passive DNS on keys shared with another
 domain, with a Mailchimp group of 8{,}741 domains; they notified the providers, and Mailchimp
 replied~\cite{wang22}. Active scans of the top million with shared-key attribution therefore exist
-already~\cite{raid21,bock24}. What we add is rank stratification of the key-length
+already~\cite{raid21,bock24}. To our knowledge, what we add is rank stratification of the key-length
 distribution, a batch GCD over every distinct DKIM modulus, the current fate of the largest
 specific shared keys, and the intersection of weak keys with DMARC enforcement. We do not claim
 a first scan. We ask:
@@ -128,7 +128,7 @@ domains outside that population were not re-queried, so a 1024-bit key under \te
 under \texttt{\_domainkey}; and \texttt{\_dmarc.<d>}. 21{,}235 domains answer the random
 selector, so every selector we query returns their wildcard record: 4{,}905 echo an empty
 \texttt{p=} (269{,}446 of the 311{,}549 revocation records below) and 210 echo one live key
-(11{,}600 records). An echo repeats one key, so per-domain sizes are unchanged; record-level
+(11{,}600 records); most of the rest echo an SPF or other non-DKIM TXT record, which yields no key. An echo repeats one key, so per-domain sizes are unchanged; record-level
 counts include the echoes. Resolution through two local Unbound
 recursive resolvers (Ubuntu 24.04 package) per AWS instance in us-east-1, two instances with half
 the list each, DNSSEC validation off. A query that times out or fails is retried once after one
@@ -177,12 +177,12 @@ domain names. A self-check tool takes one domain at a time.
 
 \emph{Disclosure.} The three risk classes differ. A shared 1024-bit key needs one ordinary
 factorisation, costing millions (\S\ref{sec:cost}); for those, on 4 December 2026 we wrote to Brevo by
-email and to Mailchimp (Intuit) and Microsoft through their security disclosure channels.
+email, to Mailchimp (Intuit) through its security disclosure channel, and to the platform behind the \texttt{s2} group. Microsoft~365 keys are per tenant, not shared; we wrote to Microsoft because its selectors carry 17\% of all 1024-bit key records and its documentation still defaults to 1024 bits.
 A Debian-weak key can be forged by anyone with no computation, so on 4 December 2026 we wrote to the
 operators of all \DEBdom{} such domains (\S\ref{sec:weak}) at their published security, abuse or
 postmaster addresses, each with the record concerned and the fix. Keys of 512 bits or fewer cost
 little to factor, but RFC~8301 tells verifiers to reject them; their 380 operators were not written
-to individually. This paper went public on \tbd{date}.
+to individually. This paper went public on 5 December 2026.
 
 \section{Results}
 \paragraph{Prevalence.} 389{,}328 of the million domains (38.9\%) publish at least one live key
@@ -197,11 +197,11 @@ with a weakest key of at most 1024 bits (77.3\% in the top thousand, 48.4\% belo
 100{,}000). Counting only generic selectors (no large provider's fixed name) and removing the same
 three keys leaves 168{,}960 domains, 43.3\% of them at 1024 bits or fewer: 82.3\%, 70.1\%,
 58.5\% and 41.4\% from the top bucket down. The gradient is not an artefact of provider selectors. The share whose strongest key is 1024
-bits is flat across ranks at 21--23\% (22.7\% overall), which matches the 23\% DNSVerdict reported for the top ten
+bits is flat across ranks at 21--23\% (22.7\% overall), which is close to the 23\% DNSVerdict reported for the top ten
 thousand~\cite{dnsverdict26}. The domains in between, which publish both a key of at most 1024
-bits and one of at least 2048 (``mixed'', 33.2\%, 129{,}184), are not all neglect: for 33{,}044 of them the 1024-bit key sits under \texttt{selector1}/\texttt{selector2}, the names Microsoft~365 uses (58{,}200 of the 59{,}574 1024-bit keys under these names are CNAMEs into \texttt{onmicrosoft.com}),
+bits and one of at least 2048 (``mixed'', 33.2\%, 129{,}184), are not all neglect: for 33{,}528 of them the 1024-bit key sits under \texttt{selector1}/\texttt{selector2}, the names Microsoft~365 uses (58{,}200 of the 59{,}574 1024-bit keys under these names are CNAMEs into \texttt{onmicrosoft.com}),
 which are in active use (Microsoft's documentation still defaults to 1024 bits, and moving to 2048
-updates only the next selector, so a domain that rotated one selector can show both sizes), and for 17{,}545 the only weak keys are the three shared keys of
+updates only the next selector, so a domain that rotated one selector can show both sizes), and for 18{,}141 the only weak keys are the three shared keys of
 Table~\ref{tab:shared}.
 
 \begin{table}[h]\centering\small
@@ -242,18 +242,22 @@ DNS against an active scan of popular domains), so the two numbers are not a tre
 
 \paragraph{DMARC.} An aligned DKIM pass satisfies DMARC, so a forged signature is as good as a
 real one at a receiver that enforces the policy. Of the 214{,}999 domains whose weakest key is
-exactly 1024 bits, 105{,}027 (48.9\%) publish \texttt{p=reject} or \texttt{p=quarantine}. This is
+exactly 1024 bits, 105{,}027 (48.9\%) publish \texttt{p=reject} or \texttt{p=quarantine}. That is more than among domains whose keys are all 2048 bits or longer (39.4\%, Figure~\ref{fig:dmarc}): the domains with the weakest keys are not the ones that left DMARC off. This is
 how ``enforcing'' is counted throughout. We did not consider \texttt{pct} or the test flag
 \texttt{t=y}. RFC~9989~\cite{rfc9989} (May 2026) obsoleted RFC~7489, removed \texttt{pct} and added
 \texttt{t=y}, under which a receiver lowers \texttt{reject} to \texttt{quarantine} and
 \texttt{quarantine} to \texttt{none}. Not counting records with \texttt{pct} below 100 lowers the enforcing count over all DKIM domains from 173{,}793 to 165{,}483, and for the three shared keys by 5--6\% (Table~\ref{tab:shared}); \texttt{t=y} was not captured by the scan.
 
+\begin{figure}[h]\centering
+\includegraphics[width=0.85\linewidth]{fig_dmarc.pdf}
+\caption{DMARC policy of DKIM domains by their weakest published key. Half of the domains whose weakest key is 1024 bits enforce DMARC, so a forged signature for them would be delivered.}\label{fig:dmarc}
+\end{figure}
+
 \paragraph{Below 1024 bits.} 2{,}561 domains (85 in the top ten thousand) publish a key shorter
 than the RFC~8301 floor. For 2{,}177 of them the weakest key is 768-bit, a size first factored in public in 2009.
 In all, 380 domains publish a key of 512 bits or fewer, on 250 distinct moduli. In 2015 a 512-bit key could be
 factored in about four hours for about \$75 on rented machines~\cite{valenta16}; we factored none. One
-512-bit modulus under the \texttt{dk} selector is shared by 97 domains, including three in the top
-3{,}100. RFC~8301 says verifiers must not consider such signatures valid, a permanent failure. Still, in two
+512-bit modulus under the \texttt{dk} selector is shared by 97 domains. RFC~8301 says verifiers must not consider such signatures valid, a permanent failure. Still, in two
 documented cases forgeries signed with factored short DKIM keys passed DMARC: at 3 of the 10
 receivers in Wulf's test~\cite{wulf24,sidn25}, and in~\cite{raams23}.
 
@@ -265,9 +269,9 @@ domain's signatures can be forged without any factoring. We derived no private k
 \DEBdom{} domains enforce DMARC (22 \texttt{p=reject}, 19 \texttt{p=quarantine}). The largest group, 53 domains, publishes one and the same
 1024-bit key, copied as a TXT record; its private half has been public since 2024. We do not give
 the selector or other details that would let a reader find these domains, and we notified their
-operators before publication. Three of the \DEBdom{} domains rank in the top 5{,}000.
+operators before publication.
 
-\paragraph{Batch GCD.} Over 598{,}972 distinct moduli (228 s on one laptop), \GCDhits{} moduli have a
+\paragraph{Batch GCD.} Key-level counts, batch GCD and badkeys cover the 55 selectors only, not \texttt{brevo1}, \texttt{brevo2} or \texttt{m1}. Over 598{,}972 distinct moduli (228 s on one laptop), \GCDhits{} moduli have a
 non-trivial common factor with another. Every one of them is also flagged by badkeys as having a
 small factor, i.e.\ a malformed or truncated record. No two well-formed DKIM keys in the set
 share a large prime, unlike TLS and SSH keys a decade ago~\cite{heninger12,hastings16}.
@@ -278,6 +282,14 @@ factorisation forges signatures for all of them. 504 distinct 1024-bit moduli ar
 by ten or more domains, 77{,}506 domains in all. Three of them dominate (Table~\ref{tab:shared});
 together they are published by 62{,}700 distinct domains (8{,}731 publish more than one: 6{,}344 both
 Mailchimp keys, 2{,}808 a Mailchimp key and the Brevo key).
+Figure~\ref{fig:shared} shows how concentrated this is: of 228{,}034 distinct 1024-bit moduli,
+the three largest cover 29\% of the 216{,}368 domains that publish a 1024-bit key, the next 97
+together add 4\%, and 221{,}903 moduli belong to one domain each.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.85\linewidth]{fig_shared.pdf}
+\caption{Domains covered by the $k$ most-shared 1024-bit moduli, as a share of the 216{,}368 domains that publish a 1024-bit key. Three provider keys cover 29\%; after them the curve is flat until the per-domain keys of the long tail.}\label{fig:shared}
+\end{figure}
 
 \begin{table}[h]\centering\footnotesize
 \begin{tabular}{l>{\raggedright\arraybackslash}p{4.4cm}rrl}
@@ -356,12 +368,11 @@ B200 & 1.45 & 944 & \$40M\\\bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Can the sieving be made faster?} Software is unlikely to cut that basis by much. On an H100, 44\% of the siever's GPU time goes to the step that writes large-prime hits into buckets: about $3.4\cdot10^9$ eight-byte appends per special-$q$, each to a scattered address. Hardware counters (Nsight Compute) show this step bound by those scattered memory writes, not by arithmetic. None of the siever's 14 alternative code paths for this step ran faster than the default. One of them cuts the global atomics per hit, and it gained nothing. A patch of ours ran the append at the full width of 32 threads instead of about 10, and it gained nothing either (fill time 52.9 against 52.0\,s, the same relations\footnote{The siever's output is not byte-identical from run to run: two runs of the unpatched siever gave the same relation count but different sorted relation lines; the patched run's sorted relations equal one of them exactly.}). The one cheap gain we found is parameter tuning. A sieve area of $2^{32}$ instead of $2^{33}$ gives 9.5\% more relations per GPU-second at fixed $q$ (measured at $q=6\cdot10^9$ and $3\cdot10^{10}$). It finds 0.61 times as many relations per special-$q$, though, so the run needs a wider $q$ range, where yield falls, and the net gain is below that. A larger gain would need a more compact bucket format, such as four-byte entries. We estimate it at about 1.1 times overall. The 900 GPU-year basis and Table~\ref{tab:fleet} therefore stand within about 10\%.
+\paragraph{Can the sieving be made faster?} Not by much in software. On an H100 the siever spends 44\% of its GPU time on scattered memory writes into buckets, and none of its 14 alternative code paths for that step was faster; parameter tuning does not help either: a sieve area of $2^{32}$ instead of $2^{33}$ gives 9--12\% more relations per GPU-second at fixed $q$ but 0.61--0.63 times as many per special-$q$, and over a whole run the wider $q$ range it needs costs 0.4--16\% more GPU time, not less. The 900 GPU-year basis and Table~\ref{tab:fleet} therefore stand; software changes we can see would move them by about 10\% at most.
  Multiplying the fan-factory ratio by the CPU figure would
 give about \$0.8--3 million per further key, but that ratio is a leading-order estimate that its
 authors say does not predict running times, and the method's shared table would hold about $2^{75}$ entries at leading order, far beyond any storage that exists~\cite{fanfactories}. The figure that holds without
-those caveats is the first one: one ordinary factorisation of a shared key, now within reach of an
-organisation with a large GPU fleet, signs for every domain that publishes it.
+those caveats is the first one: one ordinary factorisation of a shared key, which our estimate puts at about \$17--32 million of rented GPUs (not demonstrated), signs for every domain that publishes it.
 
 \paragraph{Why old keys matter.} DKIM signatures are used after the fact to authenticate leaked
 mail. A factored key, even one rotated years ago, lets its holder produce messages that verify

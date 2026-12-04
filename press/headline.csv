@@ -2,7 +2,8 @@ metric,value
 domains_scanned,1000000
 dkim_domains,389328
 weakest_le1024_pct,55.9
-strongest_le1024_pct,23.3
+strongest_le1024_pct,22.7
+mixed_pct,33.2
 top10k_weakest_le1024_pct,74.4
 shared3_distinct_domains,62700
 sub1024_domains,2561

@@ -6,6 +6,8 @@
 
 fig_rank.pdf      shortest published key per domain, by Tranco rank bucket (100% stacked)
 fig_provider.pdf  1024-bit keys by provider (top 10)
+fig_shared.pdf    domains covered by the k most-shared 1024-bit keys (press/shared_curve.json)
+fig_dmarc.pdf     DMARC policy by the weakest published key
 Colours: sequential blue ramp (weak -> strong = light -> dark), single series for bars.
 """
 
@@ -78,9 +80,59 @@ def fig_provider(a: dict, out: Path) -> None:
     fig.savefig(out)
 
 
+def fig_shared(c: dict, out: Path) -> None:
+    pts = c["cumulative_domains_by_top_k"]
+    xs = [k for k, _ in pts]
+    ys = [v / c["domains_with_1024"] for _, v in pts]
+    fig, ax = plt.subplots(figsize=(5.2, 2.4))
+    ax.plot(xs, ys, color="#257de0", lw=1.8, marker="o", ms=3)
+    ax.set_xscale("log")
+    ax.set_ylim(0, 1.02)
+    ax.yaxis.set_major_formatter(mpl.ticker.PercentFormatter(1.0, decimals=0))
+    y3 = dict(pts)[3] / c["domains_with_1024"]
+    ax.annotate(f"3 shared provider keys:\n{y3:.0%} of domains with a 1024-bit key",
+                xy=(3, y3), xytext=(12, 0.62), fontsize=8, arrowprops={"arrowstyle": "-", "color": TEXT2})
+    ax.set_xlabel(f"k most-shared 1024-bit keys (of {c['distinct_1024']:,} distinct)")
+    ax.set_ylabel("domains covered")
+    fig.tight_layout()
+    fig.savefig(out)
+
+
+def fig_dmarc(a: dict, out: Path) -> None:
+    d = a["dmarc_by_domain_minkey"]
+    groups = {"<1024": ["<1024"], "1024": ["1024"], "≥2048": ["2048", ">2048"]}
+    cols = {"reject": "#0f4a96", "quarantine": "#257de0", "none-or-missing": "#d0d0d0"}
+    fig, ax = plt.subplots(figsize=(5.2, 1.9))
+    for j, (name, ks) in enumerate(groups.items()):
+        cnt = {p: sum(d[k].get(p, 0) for k in ks) for p in cols}
+        n = sum(cnt.values())
+        left = 0.0
+        for p, col in cols.items():
+            v = cnt[p] / n
+            lab = p.replace("none-or-missing", "none / no record") if j == 0 else None
+            ax.barh(j, v, left=left, color=col, edgecolor="white", height=0.6, label=lab)
+            if v > 0.1:
+                ax.text(left + v / 2, j, f"{v:.0%}", ha="center", va="center", fontsize=8,
+                        color="white" if p != "none-or-missing" else TEXT)
+            left += v
+        ax.text(1.01, j, f"n={n:,}", va="center", fontsize=8, color=TEXT2)
+    ax.set_yticks(range(len(groups)), [f"{g} bits" for g in groups])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1)
+    ax.xaxis.set_major_formatter(mpl.ticker.PercentFormatter(1.0, decimals=0))
+    ax.set_xlabel("DMARC policy, by weakest published key")
+    ax.legend(ncol=3, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 1.0), fontsize=8)
+    fig.tight_layout()
+    fig.savefig(out)
+
+
 if __name__ == "__main__":
     a = json.load(open(sys.argv[1]))
     outdir = Path(sys.argv[2])
     fig_rank(a, outdir / "fig_rank.pdf")
     fig_provider(a, outdir / "fig_provider.pdf")
+    fig_dmarc(a, outdir / "fig_dmarc.pdf")
+    curve = Path(__file__).parent / "press" / "shared_curve.json"
+    if curve.exists():
+        fig_shared(json.loads(curve.read_text()), outdir / "fig_shared.pdf")
     print("ok")

@@ -31,6 +31,16 @@ bits their runs come to about $17–32M of rented GPU time. Paid once, it would 
 DMARC as every one of those domains. Researchers found shared Mailchimp keys like these in 2022.
 They are still there.
 
+Out of 228,034 distinct 1024-bit keys, those three cover 29% of every domain that still has a
+1024-bit key. The next hundred together add 4%; the rest are one key per domain.
+
+![Domains covered by the most-shared 1024-bit keys: three provider keys cover 29%](img/shared-keys-curve.png)
+
+And these are not neglected domains. Half of those whose weakest key is 1024 bits enforce DMARC,
+more than among domains with only 2048-bit keys, so a forged signature would land in the inbox.
+
+![DMARC policy by weakest key: 49% of 1024-bit domains enforce reject or quarantine](img/dmarc-by-key.png)
+
 How big is "a large GPU fleet"? We measured how fast H100, H200 and B200 GPUs sieve, the slow step of
 the factoring algorithm, and asked what it takes to break one key in a month. About 1,400 eight-GPU
 H100 servers, rented for about $19M. Faster GPUs do not make it cheaper: a B200 server sieves 1.45 times

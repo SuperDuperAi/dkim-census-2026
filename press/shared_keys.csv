@@ -1,0 +1,6 @@
+selector,issued_by,domains,enforcing_dmarc,published_as
+mandrill,"Mailchimp (Mandrill, legacy)",27153,14497,TXT copied into each zone
+k1,Mailchimp,23851,13940,CNAME to dkim.mcsv.net
+mail,Brevo (TXT option),20848,8539,TXT copied into each zone
+dk,not attributed,3759,2232,TXT
+s2,SendGrid,786,556,CNAME

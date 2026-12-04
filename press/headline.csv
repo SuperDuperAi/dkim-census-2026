@@ -1,0 +1,12 @@
+metric,value
+domains_scanned,1000000
+dkim_domains,389328
+weakest_le1024_pct,55.9
+strongest_le1024_pct,23.3
+top10k_weakest_le1024_pct,74.4
+shared3_distinct_domains,62700
+sub1024_domains,2561
+le512_domains,380
+debian_weak_domains,99
+distinct_moduli,598972
+gcd_shared_large_primes,0

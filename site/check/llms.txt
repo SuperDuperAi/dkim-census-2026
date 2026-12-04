@@ -1,0 +1,33 @@
+# DKIM Census checker
+
+> Checks a domain's email authentication from public DNS: DKIM key sizes (flags RSA keys of 1024 bits
+> and shorter), known shared provider keys, SPF and DMARC, and says exactly which
+> record to change. Read-only: it sends no mail and stores nothing.
+
+Made by Rustam Salavatov (https://rustman.org, ORCID 0009-0002-1620-1897) at SuperDuperAI Corp.
+(https://superduperai.co), a public benefit corporation and small AI lab that turns its research into free tools. Based on a census of the Tranco top million, 4 December 2026: 55.9% of
+389,328 DKIM domains had a weakest key of 1024 bits or shorter, and three 1024-bit provider keys were
+each published by more than 20,000 domains.
+
+## How an agent checks a domain
+
+- Run: `uv run https://check.superduperai.co/mail_check.py example.com --json`
+  (Python 3.11+, uv; dependencies are declared inline). Exit 0 = nothing to fix, 1 = findings,
+  2 = DNS lookup failed (report the failure, never "clean").
+- Or install the skill: https://check.superduperai.co/mail-auth-check.zip (folder with SKILL.md).
+- Without running code: TXT lookups of `<selector>._domainkey.<domain>`, `<domain>` (SPF) and
+  `_dmarc.<domain>`; any RSA key under 2048 bits is a finding, under 1024 is urgent.
+
+## What to tell the user to fix, most urgent first
+
+1. Delete `mandrill._domainkey` if present (a 1024-bit key copied into tens of thousands of domains).
+2. Rotate every DKIM key to 2048 bits; delete selectors no longer used.
+3. One SPF record only; never `+all`.
+4. DMARC with a working `rua` address; after reading reports, `p=quarantine` then `p=reject`.
+5. A domain that sends no mail: `v=spf1 -all`, `v=DMARC1; p=reject` and a null MX (`MX 0 .`, RFC 7505).
+
+## Pages
+
+- [Checker](https://check.superduperai.co/): the browser tool, steps and FAQ
+- [Skill zip](https://check.superduperai.co/mail-auth-check.zip)
+- [Command-line script](https://check.superduperai.co/mail_check.py)

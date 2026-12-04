@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="gsap.min.js"></script>
+    <!-- s3 ranks/fingerprint: real, 1M final (Tranco 94LZ2, 4 Dec 2026); categories stand in for names until PUBLIC_DATE.
+    DKIM census trailer, 60 s. Numbers: data/1m/numbers.json and analysis.json (N object). -->
+    <style>
+      :root { --bg:#0b0d12; --ink:#fff; --dim:#9aa3b2; --red:#ff5a3c; --blue:#257de0; --green:#3ccf7a;
+              --font:"Helvetica Neue", Helvetica, Arial, sans-serif; --mono:Menlo, Monaco, monospace; }
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { width:1920px; height:1080px; overflow:hidden; background:var(--bg); }
+      #root { width:100%; height:100%; position:relative; font-family:var(--font); color:var(--ink); }
+      .scene { position:absolute; inset:0; padding:120px 160px; }
+      .kicker { font-size:34px; color:var(--dim); letter-spacing:.08em; text-transform:uppercase; }
+      .big { font-size:120px; font-weight:700; line-height:1.08; letter-spacing:-.03em; }
+      .mid { font-size:64px; font-weight:600; line-height:1.15; }
+      .red { color:var(--red); } .blue { color:var(--blue); } .green { color:var(--green); } .dim { color:var(--dim); }
+      /* s1 */
+      #s1 h1 { margin-top:70px; }
+      #strike { position:absolute; left:160px; top:290px; width:880px; height:14px; background:var(--red); transform-origin:left center; }
+      #nope { margin-top:110px; }
+      /* s2 */
+      #key { position:absolute; left:160px; top:330px; width:300px; height:300px; border-radius:28px; background:var(--red);
+             display:flex; align-items:center; justify-content:center; flex-direction:column; font-size:56px; font-weight:700; }
+      #key small { font-size:28px; font-weight:500; opacity:.9; }
+      #grid { position:absolute; left:560px; top:290px; width:1200px; display:grid; grid-template-columns:repeat(34, 26px); gap:6px; }
+      #grid i { width:26px; height:26px; border-radius:6px; background:var(--blue); display:block; }
+      #count { position:absolute; left:160px; top:720px; font-size:150px; font-weight:800; letter-spacing:-.04em; }
+      #count-sub { position:absolute; left:160px; top:890px; width:380px; line-height:1.2; font-size:34px; color:var(--dim); }
+      /* s3 terminal */
+      #term { margin-top:50px; background:#05070a; border:2px solid #1f2633; border-radius:20px; padding:44px 50px; font-family:var(--mono); font-size:40px; line-height:1.9; }
+      #term .row { display:flex; gap:30px; white-space:nowrap; }
+      #term .who { width:580px; color:var(--dim); } #term .k { color:#d7dce4; width:660px; } #term .same { color:var(--red); font-weight:700; }
+      /* s4 bars */
+      .bar-row { display:flex; align-items:center; height:96px; }
+      .bar-name { width:420px; font-size:40px; }
+      .bar { height:62px; border-radius:0 10px 10px 0; transform-origin:left center; display:flex; align-items:center; padding-left:22px; font-size:34px; font-weight:700; }
+      /* s5 */
+      #cost { font-size:170px; font-weight:800; letter-spacing:-.04em; margin-top:40px; }
+      /* s6 */
+      .fix { font-family:var(--mono); font-size:56px; margin-top:44px; }
+      /* s7 */
+      #s7 { display:flex; flex-direction:column; justify-content:center; }
+      #url { font-family:var(--mono); font-size:44px; margin-top:60px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1920" data-height="1080">
+
+      <section id="s1" class="scene clip" data-start="0" data-duration="7" data-track-index="0">
+        <div class="kicker">December 2026 · the question everyone asked</div>
+        <h1 class="big" data-layout-allow-occlusion>“AI broke RSA.”</h1>
+        <div id="strike"></div>
+        <div id="nope" class="big red">It didn't.</div>
+      </section>
+
+      <section id="s2" data-hold class="scene clip" data-start="7" data-duration="10" data-track-index="0">
+        <div class="kicker">But one email-signing key…</div>
+        <div id="key">1024-bit<small>one RSA key</small></div>
+        <div id="grid"></div>
+        <div id="count"><span id="n">×0</span></div>
+        <div id="count-sub">of the top million sites publish the same key</div>
+      </section>
+
+      <section id="s3" data-hold class="scene clip" data-start="17" data-duration="11" data-track-index="0">
+        <div class="kicker">dig TXT mandrill._domainkey.&lt;site&gt;</div>
+        <div id="term">
+          <div class="row"><span class="who">#2&nbsp;&nbsp;&nbsp;&nbsp; CDN &amp; security</span><span class="k">1024-bit · sha256 9cee89b6…</span><span class="same">same key</span></div>
+          <div class="row"><span class="who">#18&nbsp;&nbsp;&nbsp; social network</span><span class="k">1024-bit · sha256 9cee89b6…</span><span class="same">same key</span></div>
+          <div class="row"><span class="who">#56&nbsp;&nbsp;&nbsp; video calls</span><span class="k">1024-bit · sha256 9cee89b6…</span><span class="same">same key</span></div>
+          <div class="row"><span class="who">#60&nbsp;&nbsp;&nbsp; design software</span><span class="k">1024-bit · sha256 9cee89b6…</span><span class="same">same key</span></div>
+          <div class="row"><span class="who">#78&nbsp;&nbsp;&nbsp; music streaming</span><span class="k">1024-bit · sha256 9cee89b6…</span><span class="same">same key</span></div>
+          <div class="row"><span class="who dim">… 27,148 more</span></div>
+        </div>
+      </section>
+
+      <section id="s4" class="scene clip" data-start="28" data-duration="10" data-track-index="0">
+        <div class="kicker">Who holds the 1024-bit keys</div>
+        <div id="p64" class="mid" style="margin:30px 0 40px;transform-origin:left center">4 providers: <span class="red">57%</span></div>
+        <div id="bars"></div>
+      </section>
+
+      <section id="s5" class="scene clip" data-start="38" data-duration="10" data-track-index="0">
+        <div class="kicker">Cost to break one 1024-bit key</div>
+        <div id="cost">$17–32M</div>
+        <div id="once" class="mid" style="margin-top:20px">paid <span class="red">once</span>, then forge mail for<br/>every domain that publishes it</div>
+        <div id="amort" class="dim" style="font-size:38px;margin-top:50px">shared keys: no new math needed, one factorisation signs for all</div>
+      </section>
+
+      <section id="s6" data-hold class="scene clip" data-start="48" data-duration="7" data-track-index="0">
+        <div class="kicker">The fix takes minutes</div>
+        <div class="fix f1"><span class="green">✓</span> remove old selectors you no longer sign with</div>
+        <div class="fix f2"><span class="green">✓</span> rotate every DKIM key to 2048 bits</div>
+        <div class="fix f3"><span class="green">✓</span> providers: rotate shared keys</div>
+        <div class="fix f4 blue" style="margin-top:70px">check yours → superduperai.co/tools/email-check</div>
+      </section>
+
+      <section id="s7" data-hold class="scene clip" data-start="55" data-duration="5" data-track-index="0">
+        <div class="kicker">Tranco top 1,000,000 · public DNS only</div>
+        <div class="big">DKIM Census 2026</div>
+        <div class="mid dim" style="margin-top:20px">SuperDuperAI</div>
+        <div id="url" class="blue">superduperai.co/tools/email-check</div>
+        <div class="dim" style="font-family:var(--mono);font-size:34px;margin-top:24px">paper · data · code: github.com/SuperDuperAi/dkim-census-2026 · doi:10.5281/zenodo.24826883</div>
+      </section>
+      <audio id="vo" src="vo/voiceover.wav" data-start="0" data-duration="60" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script>
+      // AI-NOTE: 1M final numbers (numbers.json, analysis.json by_provider); keep in sync with vo.txt. One tile = 100 domains
+      const N = { shared: 27153, tile: 100, providers: [
+        ["Microsoft 365", 17.4, "#ff5a3c"], ["Mailchimp", 16.4, "#ff5a3c"], ["SendGrid", 15.8, "#ff5a3c"],
+        ["Google Workspace", 7.8, "#ff5a3c"], ["Self-run servers", 21.5, "#3a4252"], ["All others", 21.1, "#3a4252"]] };
+
+      const grid = document.getElementById("grid");
+      for (let i = 0; i < Math.round(N.shared / N.tile); i++) grid.appendChild(document.createElement("i"));
+      const bars = document.getElementById("bars");
+      N.providers.forEach(([name, pct, col]) => {
+        const r = document.createElement("div"); r.className = "bar-row";
+        r.innerHTML = `<div class="bar-name">${name}</div><div class="bar" style="width:${pct * 44}px;background:${col}">${pct}%</div>`;
+        bars.appendChild(r);
+      });
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // s1: visible headline at t=0 (thumbnail), strike, "It didn't."
+      tl.fromTo("#strike", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 2.6)
+        .fromTo("#nope", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5 }, 3.4);
+      // s2: key, then tiles fill, counter runs
+      tl.fromTo("#key", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.6)" }, 7.3)
+        .fromTo("#grid i", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.25, stagger: { each: 4.0 / Math.round(N.shared / N.tile) } }, 8.2);
+      const c = { v: 0 };
+      tl.to(c, { v: N.shared, duration: 4.0, ease: "none", onUpdate: () => (document.getElementById("n").textContent = "×" + Math.round(c.v).toLocaleString("en-US")) }, 8.2);
+      // s3: rows appear one by one
+      tl.fromTo("#term .row", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, stagger: 1.1 }, 17.6);
+      // s4: bars grow
+      tl.fromTo("#bars .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.out", stagger: 0.45 }, 28.8);
+      tl.fromTo("#p64", { scale: 1 }, { scale: 1.08, duration: 0.4, yoyo: true, repeat: 1 }, 32.8)
+        .fromTo("#bars .bar-row:nth-child(-n+4) .bar", { opacity: 1 }, { opacity: 0.75, duration: 0.5, yoyo: true, repeat: 1 }, 35.0);
+      // s5
+      tl.fromTo("#cost", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.6 }, 38.4)
+        .fromTo("#once", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6 }, 41.5)
+        .fromTo("#amort", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, 43.4);
+      // s6
+      tl.fromTo(".fix", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, stagger: 1.1 }, 48.6);
+      // s7
+      tl.fromTo("#s7 > *", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.3 }, 55.2);
+      tl.to({}, { duration: 0.01 }, 59.99);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this data or code, please cite it as below."
+title: "How Many 1024-bit DKIM Keys Are Left? A December 2026 Census of the Tranco Top Million"
+type: dataset
+abstract: "A DNS census of DKIM RSA key sizes for the Tranco top million (4 December 2026): 55.9% of 389,328 DKIM domains publish a key of 1024 bits or shorter, three provider keys are shared by more than 20,000 domains each. Produced with AI agents (Claude, Anthropic) under the author's direction."
+authors:
+  - family-names: Salavatov
+    given-names: Rustam
+    affiliation: "SuperDuperAI Corp. (a public benefit corporation), USA"
+    orcid: "https://orcid.org/0009-0002-1620-1897"
+    email: info@superduperai.co
+doi: 10.5281/zenodo.24826883
+date-released: 2026-12-05
+license: [MIT, CC-BY-4.0]
+repository-code: "https://github.com/SuperDuperAi/dkim-census-2026"
+keywords: [DKIM, RSA-1024, email authentication, measurement, batch GCD, DMARC]

@@ -1,0 +1,52 @@
+{
+ "title": "How Many 1024-bit DKIM Keys Are Left? A December 2026 Census of the Tranco Top Million",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "publication_date": "2026-12-05",
+ "creators": [
+  {
+   "name": "Salavatov, Rustam",
+   "affiliation": "SuperDuperAI Corp. (a public benefit corporation), USA",
+   "orcid": "0009-0002-1620-1897"
+  }
+ ],
+ "description": "<p>A DNS census of DKIM RSA key sizes for the Tranco top-1M list (4 December 2026, 55 selectors per domain): live keys on 389,328 domains, 55.9% with a weakest key of 1024 bits or shorter, three provider keys each shared by more than 20,000 domains, 99 domains with Debian-OpenSSL-weak keys, and a batch GCD over 598,972 distinct moduli. The record holds the paper (PDF and LaTeX source), the scanner and analysis code, and aggregate data. No per-domain scan records are included.</p><p>AI-use disclosure: the measurement and the paper were designed and produced with AI agents (Claude, Anthropic) under the author's direction. Every number comes from the released code and data.</p>",
+ "access_right": "open",
+ "license": "cc-by-4.0",
+ "keywords": [
+  "DKIM",
+  "RSA-1024",
+  "email authentication",
+  "measurement",
+  "batch GCD",
+  "DMARC",
+  "Tranco"
+ ],
+ "language": "eng",
+ "related_identifiers": [
+  {
+   "relation": "isSupplementTo",
+   "identifier": "https://github.com/SuperDuperAi/dkim-census-2026",
+   "resource_type": "software",
+   "scheme": "url"
+  },
+  {
+   "relation": "isDocumentedBy",
+   "identifier": "https://check.superduperai.co/",
+   "resource_type": "other",
+   "scheme": "url"
+  },
+  {
+   "relation": "isPartOf",
+   "identifier": "https://superduperai.co/",
+   "resource_type": "other",
+   "scheme": "url"
+  }
+ ],
+ "notes": "Code is MIT licensed (see LICENSE in the files); paper and aggregate data are CC BY 4.0.",
+ "communities": [
+  {
+   "identifier": "superduperai"
+  }
+ ]
+}

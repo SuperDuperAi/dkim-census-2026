@@ -1,0 +1,59 @@
+{
+ "_note": "rel_speed = sieving throughput relative to one H100 (Weis RSA-896 reference). measured=false means bandwidth-scaled placeholder; the gnfs-gpu bench (docs/gnfs-gpu in its worktree) overwrites rel_speed and sets measured=true. Prices are rough and must be rechecked before publishing.",
+ "work_h100_years": {
+  "sieving": 609,
+  "linalg": 291
+ },
+ "cpu_sieving_core_years": 330000,
+ "days": 30,
+ "hours_per_year": 8766,
+ "devices": {
+  "H100 server": {
+   "gpus_per_unit": 8,
+   "rel_speed": 1.0,
+   "measured": true,
+   "rent_per_gpu_h": 2.4,
+   "buy_per_unit": 300000,
+   "cap_note": "measured: glas 0.312 s/special-q at RSA-896 params q=6e9 (Weis 0.333); reference"
+  },
+  "H200 server": {
+   "gpus_per_unit": 8,
+   "rel_speed": 0.95,
+   "measured": true,
+   "rent_per_gpu_h": 3.3,
+   "buy_per_unit": 350000,
+   "cap_note": "measured: one run, 0.329 s/q at q=6e9"
+  },
+  "B200 server": {
+   "gpus_per_unit": 8,
+   "rel_speed": 1.45,
+   "measured": true,
+   "rent_per_gpu_h": 7.3,
+   "buy_per_unit": 500000,
+   "cap_note": "measured: 0.216 / 0.200 s/q at q=6e9 / 3e10"
+  },
+  "RTX 5090": {
+   "gpus_per_unit": 1,
+   "rel_speed": 0.53,
+   "measured": false,
+   "rent_per_gpu_h": 0.49,
+   "buy_per_unit": 3000,
+   "cap_note": "bandwidth 1.79 TB/s; sieving only"
+  },
+  "RTX 4090": {
+   "gpus_per_unit": 1,
+   "rel_speed": 0.3,
+   "measured": false,
+   "rent_per_gpu_h": 0.37,
+   "buy_per_unit": 2200,
+   "cap_note": "bandwidth 1.0 TB/s; sieving only"
+  },
+  "Mac mini M4 Pro": {
+   "cpu_xeon_core_equiv": 20,
+   "measured": false,
+   "buy_per_unit": 1400,
+   "cap_note": "CPU sieving only, 2 Xeon-6130 cores per Apple P-core assumed"
+  }
+ },
+ "linalg_on": "H100 server"
+}

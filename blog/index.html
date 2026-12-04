@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the RSA panic: the 1024-bit keys that still sign your email</title><meta name="description" content="DKIM Census 2026: 1024-bit and shared email keys across the top million websites, and how to fix yours.">
+<style>
+body{margin:0;background:#fafaf7;color:#111;font:19px/1.6 Georgia,"Iowan Old Style",serif}
+main{max-width:720px;margin:0 auto;padding:56px 20px 96px}
+.kicker{font:700 14px system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#1f4fd1}
+h1{font:800 40px/1.12 system-ui,-apple-system,sans-serif;margin:10px 0 8px}
+.by{font:15px system-ui,sans-serif;color:#555;margin-bottom:36px}
+h2{font:800 26px/1.2 system-ui,-apple-system,sans-serif;margin:44px 0 10px}
+code{font:15px ui-monospace,Menlo,monospace;background:#efede6;padding:2px 5px;border-radius:5px}
+figure{margin:26px 0} figure img{width:100%;border:1px solid #e4e2dc;border-radius:12px;background:#fff}
+figcaption{font:14px system-ui,sans-serif;color:#555;margin-top:6px}
+li{margin:8px 0} a{color:#1f4fd1} strong{font-weight:700}
+.cta{font:700 18px system-ui,sans-serif;display:inline-block;background:#1f4fd1;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;margin:6px 0}
+</style></head><body><main>
+<div class="kicker">DKIM Census 2026</div><h1>After the RSA panic: the 1024-bit keys that still sign your email</h1><div class="by">Rustam Salavatov, SuperDuperAI Corp. (a public benefit corporation), USA · December 2026</div>
+<p>This week everyone asked whether AI had just broken RSA. It hasn't. Nothing published in
+November or December factors a 1024-bit key. But the question sent us looking for the place
+where old RSA keys still matter most, and the answer was email.</p>
+<p>Every serious sender signs its mail with DKIM: a signature checked against a public key the
+domain publishes in DNS. On 4 December 2026 we read those keys for the Tranco top million
+websites. We found DKIM on 389,328 domains, and for 55.9% of them the weakest key is still
+1024-bit RSA or shorter. Popular sites are worse: 74.4% of the top 10,000 and 81.4% of the top
+1,000. They use more email services, and each service leaves a key behind.</p>
+<h2>One key, tens of thousands of domains</h2>
+<p>The bigger surprise is that many domains publish the same key. Three provider keys, all
+1024-bit, are each shared by more than 20,000 domains:</p>
+<ul>
+<li>Mailchimp's old <code>mandrill</code> record, copied into 27,153 domains. Mandrill now signs with other
+  keys, but the old record stays in customers' DNS and receivers still accept it.</li>
+<li>Mailchimp's <code>k1</code>, reached through a CNAME by 23,851 domains.</li>
+<li>Brevo's <code>mail</code> record, copied into 20,848 domains.</li>
+</ul>
+<p>That is 62,700 domains in all, among them some of the largest brands on the web. Breaking a
+1024-bit key still costs tens of millions of dollars, but less than a year ago: in September two
+teams factored RSA challenge numbers on GPUs with code written by AI agents, and scaled to 1024
+bits their runs come to about $17–32M of rented GPU time. Paid once, it would let the attacker sign mail that passes DKIM and
+DMARC as every one of those domains. Researchers found shared Mailchimp keys like these in 2022.
+They are still there.</p>
+<p>How big is "a large GPU fleet"? We measured how fast H100, H200 and B200 GPUs sieve, the slow step of
+the factoring algorithm, and asked what it takes to break one key in a month. About 1,400 eight-GPU
+H100 servers, rented for about $19M. Faster GPUs do not make it cheaper: a B200 server sieves 1.45 times
+as fast but rents for three times the price. Gaming cards and Mac minis are rough guesses (we could not
+measure them), and they show why the attack still needs a data centre: 14,000 RTX 5090s, or 200,000
+Mac minis, plus a few hundred H100 servers for the final matrix step, which needs NVLink.</p>
+<figure><img src="img/fleet-30-days.png" alt="What it would take to factor one 1024-bit key in 30 days. Starred rows are estimates, not measurements"><figcaption>What it would take to factor one 1024-bit key in 30 days. Starred rows are estimates, not measurements</figcaption></figure>
+<p>Two smaller findings are urgent today. 380 domains publish keys of 512 bits or less, which
+can be factored for about a hundred dollars. And 99 domains publish keys made by the 2008
+Debian OpenSSL bug: their private keys are public, so their signatures can be forged now. We
+wrote to those owners before publishing and do not name them.</p>
+<h2>We checked our own domains first</h2>
+<p>Before writing to anyone, we ran the same check on the 13 domains our company owns. It was humbling:</p>
+<ul>
+<li>Our main domain still published Brevo's shared 1024-bit key, left over from a mailing tool we
+  stopped using. We deleted it.</li>
+<li>One domain had two SPF records. Receivers treat that as an error, so its SPF had failed on
+  every message for who knows how long. It also had no DKIM key at all.</li>
+<li>Six domains that send no mail had no SPF or DMARC, so anyone could send mail in their name.</li>
+</ul>
+<figure><img src="img/check-before-airsignal.png" alt="Our checker on a parked domain before the fix: no SPF, no DMARC"><figcaption>Our checker on a parked domain before the fix: no SPF, no DMARC</figcaption></figure>
+<p>The most instructive one was our own Google Workspace domain. DNS held a 2048-bit Google key,
+so it looked fine. Cloudflare's DMARC reports told another story: all six messages passed on SPF
+alone, and none had a DKIM signature aligned with our domain. Google Admin said "Email
+authentication was not verified": Google was not signing our mail with our own domain, so DKIM
+could not help DMARC. A key sitting in DNS proves nothing about that; only the signature on the
+mail counts.</p>
+<figure><img src="img/cloudflare-dmarc-report.png" alt="Cloudflare DMARC Management: six messages, all passing on SPF alone"><figcaption>Cloudflare DMARC Management: six messages, all passing on SPF alone</figcaption></figure>
+<figure><img src="img/google-not-verified-stale-key.png" alt="Google Admin: &quot;Email authentication was not verified&quot; for our domain"><figcaption>Google Admin: &quot;Email authentication was not verified&quot; for our domain</figcaption></figure>
+<p>Each fix took minutes. Most domains are like ours: nobody decided to keep a weak key. Old
+records just stay in DNS.</p>
+<figure><img src="img/check-after-airsignal.png" alt="After: the parked domain now refuses all mail sent in its name"><figcaption>After: the parked domain now refuses all mail sent in its name</figcaption></figure>
+<h2>Check yours</h2>
+<p><strong>In the browser:</strong> <a href="https://check.superduperai.co/">our checker</a> reads your domain's DKIM, SPF and DMARC records from public DNS and
+says what to change. Nothing is sent to us.</p>
+<p><strong>From the terminal, or in Claude Code:</strong> the same check is a script and a Claude Code skill in
+<a href="https://github.com/SuperDuperAi/dkim-census-2026">our repository</a>, with step-by-step instructions for fixing what it finds.</p>
+<p>The fixes, in order of urgency:</p>
+<ol>
+<li>If your DNS has <code>mandrill._domainkey</code>, delete it.</li>
+<li>Move every DKIM key to 2048 bits. On Google Workspace the key is made at
+   <a href="https://admin.google.com/ac/apps/gmail/authenticateemail">admin.google.com → Apps → Gmail → Authenticate email</a>:
+   pick 2048, publish the TXT record exactly as shown, check that the value in DNS matches, then
+   click Start authentication (Google says the record can take up to 48 hours to be recognised). One Workspace can hold several domains: switch <em>Selected domain</em>
+   and repeat. Microsoft 365 rotates keys in the Defender portal.
+   On Cloudflare the record goes in DNS → Records → Add record: type TXT, name
+   <code>google._domainkey</code>, the whole value on one line.</li>
+<li>Delete selectors you no longer sign with. An unused key can still be used for forgery.</li>
+<li>Publish DMARC with a working report address. Cloudflare's DMARC Management (the domain →
+   Email → DMARC Management) adds one for free and keeps your record. Read the reports for two
+   to four weeks, then move from <code>p=none</code> to <code>quarantine</code> and <code>reject</code>.</li>
+<li>If a domain sends no mail, publish <code>v=spf1 -all</code>, <code>v=DMARC1; p=reject</code> and a null MX (<code>MX 0 .</code>, RFC 7505).</li>
+</ol>
+<figure><img src="img/google-generate-2048.png" alt="Google Admin: generate a 2048-bit key, publish it, then Start authentication"><figcaption>Google Admin: generate a 2048-bit key, publish it, then Start authentication</figcaption></figure>
+<figure><img src="img/cloudflare-dmarc-enable.png" alt="Cloudflare DMARC Management adds its report address to the existing record"><figcaption>Cloudflare DMARC Management adds its report address to the existing record</figcaption></figure>
+<p>DMARC itself is now specified in RFC 9989 (May 2026), which replaces RFC 7489.</p>
+<p>Providers: stop giving one key to many customers. Where the key sits behind a CNAME, one
+rotation fixes every customer at once.</p>
+<h2>What we did not do</h2>
+<p>We factored no keys, sent no test mail, and looked only at public DNS records, the same
+lookups any receiving mail server makes. We publish totals and provider names, not the list of
+domains.</p>
+<p>The <a href="https://github.com/SuperDuperAi/dkim-census-2026">paper, code and aggregate data</a> are open. Questions: info@superduperai.co.</p>
+<p><a class="cta" href="../site/check/">Check your domain</a></p>
+</main></body></html>

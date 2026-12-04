@@ -1,0 +1,22 @@
+{
+  "name": "mail-auth-check",
+  "version": "1.0.0",
+  "description": "Check a domain's DKIM key sizes, shared provider keys, SPF and DMARC from public DNS (DKIM Census 2026).",
+  "author": {
+    "name": "SuperDuperAI Corp."
+  },
+  "license": "MIT",
+  "keywords": [
+    "dkim",
+    "spf",
+    "dmarc",
+    "email-security",
+    "dns"
+  ],
+  "skills": [
+    "./skills/mail-auth-check"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "homepage": "https://check.superduperai.co",
+  "repository": "https://github.com/SuperDuperAi/dkim-census-2026"
+}

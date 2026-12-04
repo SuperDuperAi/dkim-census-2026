@@ -1,0 +1,123 @@
+{
+ "selectors": [
+  "brevo1",
+  "brevo2",
+  "m1"
+ ],
+ "population": 90666,
+ "per_selector": {
+  "brevo1": {
+   "nx": 76965,
+   "nodata": 11097,
+   "ok": 2489,
+   "live": 2368,
+   "ge2048": 2242,
+   "fail": 115,
+   "on_wild_zone": 144,
+   "le1024": 126
+  },
+  "brevo2": {
+   "nx": 76953,
+   "nodata": 11098,
+   "ok": 2489,
+   "live": 2367,
+   "ge2048": 2243,
+   "fail": 126,
+   "on_wild_zone": 142,
+   "le1024": 124
+  },
+  "m1": {
+   "ok": 2070,
+   "live": 1937,
+   "le1024": 1893,
+   "nx": 77310,
+   "nodata": 11140,
+   "fail": 146,
+   "ge2048": 44,
+   "on_wild_zone": 155
+  }
+ },
+ "by_bucket": {
+  "1-1000": {
+   "population": 103,
+   "gain_any": 11,
+   "gain_ge2048": 0,
+   "to_mixed": 0,
+   "to_mid": 0,
+   "new_le1024_key": 11,
+   "weakest_drops_below_old": 0,
+   "dkim_domains": 483,
+   "old_pct_strongest_le1024": 21.3,
+   "new_pct_strongest_le1024": 21.3,
+   "old_pct_stale_mix": 60.0,
+   "new_pct_stale_mix": 60.0,
+   "pct_weakest_le1024": 81.4,
+   "population_check": 103
+  },
+  "1-10000": {
+   "population": 1075,
+   "gain_any": 81,
+   "gain_ge2048": 7,
+   "to_mixed": 7,
+   "to_mid": 0,
+   "new_le1024_key": 74,
+   "weakest_drops_below_old": 0,
+   "dkim_domains": 5085,
+   "old_pct_strongest_le1024": 21.1,
+   "new_pct_strongest_le1024": 21.0,
+   "old_pct_stale_mix": 53.2,
+   "new_pct_stale_mix": 53.4,
+   "pct_weakest_le1024": 74.4,
+   "population_check": 1075
+  },
+  "1001-10000": {
+   "population": 972,
+   "gain_any": 70,
+   "gain_ge2048": 7,
+   "to_mixed": 7,
+   "to_mid": 0,
+   "new_le1024_key": 63,
+   "weakest_drops_below_old": 0,
+   "dkim_domains": 4602,
+   "old_pct_strongest_le1024": 21.1,
+   "new_pct_strongest_le1024": 21.0,
+   "old_pct_stale_mix": 52.5,
+   "new_pct_stale_mix": 52.7,
+   "pct_weakest_le1024": 73.6,
+   "population_check": 972
+  },
+  "10001-100000": {
+   "population": 9844,
+   "gain_any": 518,
+   "gain_ge2048": 194,
+   "to_mixed": 194,
+   "to_mid": 0,
+   "new_le1024_key": 331,
+   "weakest_drops_below_old": 1,
+   "dkim_domains": 43519,
+   "old_pct_strongest_le1024": 22.6,
+   "new_pct_strongest_le1024": 22.2,
+   "old_pct_stale_mix": 43.7,
+   "new_pct_stale_mix": 44.1,
+   "pct_weakest_le1024": 66.3,
+   "population_check": 9844
+  },
+  "100001-1000000": {
+   "population": 79747,
+   "gain_any": 3556,
+   "gain_ge2048": 2091,
+   "to_mixed": 2091,
+   "to_mid": 0,
+   "new_le1024_key": 1490,
+   "weakest_drops_below_old": 1,
+   "dkim_domains": 340724,
+   "old_pct_strongest_le1024": 23.4,
+   "new_pct_strongest_le1024": 22.8,
+   "old_pct_stale_mix": 30.9,
+   "new_pct_stale_mix": 31.5,
+   "pct_weakest_le1024": 54.3,
+   "population_check": 79747
+  }
+ },
+ "_note": "Aggregates of the brevo1/brevo2/m1 re-query (4 Dec 2026) for domains whose strongest key was <=1024 bits. No domain names."
+}

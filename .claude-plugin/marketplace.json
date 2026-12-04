@@ -1,0 +1,14 @@
+{
+  "name": "superduperai",
+  "description": "SuperDuperAI research tools: mail-auth-check finds 1024-bit and shared DKIM keys, SPF and DMARC problems from public DNS (DKIM Census 2026).",
+  "owner": {
+    "name": "SuperDuperAI Corp."
+  },
+  "plugins": [
+    {
+      "name": "mail-auth-check",
+      "source": "./",
+      "description": "Check a domain's DKIM key sizes, shared provider keys, SPF and DMARC from public DNS."
+    }
+  ]
+}

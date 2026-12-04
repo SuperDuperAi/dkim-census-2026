@@ -1,0 +1,192 @@
+{
+ "by_bucket": {
+  "1-1000": {
+   "domains": 1000,
+   "dkim": 483,
+   "weakest_le1024": 393,
+   "weakest_lt1024": 12,
+   "weakest_le512": 1,
+   "strongest_le1024": 103,
+   "stale_mix": 290,
+   "weakest_le1024_enforcing": 332,
+   "pct_weakest_le1024": 81.4,
+   "pct_strongest_le1024": 21.3,
+   "pct_stale_mix": 60.0,
+   "pct_dkim": 48.3
+  },
+  "1001-10000": {
+   "domains": 9000,
+   "dkim": 4602,
+   "weakest_le1024": 3388,
+   "weakest_lt1024": 73,
+   "weakest_le512": 24,
+   "strongest_le1024": 972,
+   "stale_mix": 2416,
+   "weakest_le1024_enforcing": 2481,
+   "pct_weakest_le1024": 73.6,
+   "pct_strongest_le1024": 21.1,
+   "pct_stale_mix": 52.5,
+   "pct_dkim": 51.1
+  },
+  "10001-100000": {
+   "domains": 90000,
+   "dkim": 43519,
+   "weakest_le1024": 28862,
+   "weakest_lt1024": 448,
+   "weakest_le512": 104,
+   "strongest_le1024": 9844,
+   "stale_mix": 19018,
+   "weakest_le1024_enforcing": 17674,
+   "pct_weakest_le1024": 66.3,
+   "pct_strongest_le1024": 22.6,
+   "pct_stale_mix": 43.7,
+   "pct_dkim": 48.4
+  },
+  "100001-1000000": {
+   "domains": 900000,
+   "dkim": 340724,
+   "weakest_le1024": 184917,
+   "weakest_lt1024": 2028,
+   "weakest_le512": 251,
+   "strongest_le1024": 79747,
+   "stale_mix": 105168,
+   "weakest_le1024_enforcing": 85606,
+   "pct_weakest_le1024": 54.3,
+   "pct_strongest_le1024": 23.4,
+   "pct_stale_mix": 30.9,
+   "pct_dkim": 37.9
+  },
+  "all": {
+   "domains": 1000000,
+   "dkim": 389328,
+   "weakest_le1024": 217560,
+   "weakest_lt1024": 2561,
+   "weakest_le512": 380,
+   "strongest_le1024": 90666,
+   "stale_mix": 126892,
+   "weakest_le1024_enforcing": 106093,
+   "pct_weakest_le1024": 55.9,
+   "pct_strongest_le1024": 23.3,
+   "pct_stale_mix": 32.6,
+   "pct_dkim": 38.9
+  },
+  "1-10000": {
+   "domains": 10000,
+   "dkim": 5085,
+   "weakest_le1024": 3781,
+   "weakest_lt1024": 85,
+   "weakest_le512": 25,
+   "strongest_le1024": 1075,
+   "stale_mix": 2706,
+   "weakest_le1024_enforcing": 2813,
+   "pct_weakest_le1024": 74.4,
+   "pct_strongest_le1024": 21.1,
+   "pct_stale_mix": 53.2,
+   "pct_dkim": 50.9
+  }
+ },
+ "selector_query_fail_pct": 0.97,
+ "distinct_moduli": 598972,
+ "distinct_1024": 228034,
+ "distinct_1024_single_domain": 221903,
+ "distinct_1024_shared_10plus": 504,
+ "domains_on_1024_shared_10plus": 77506,
+ "largest_1024_groups": [
+  {
+   "domains": 27153,
+   "enforcing": 14497,
+   "sel": "mandrill"
+  },
+  {
+   "domains": 23851,
+   "enforcing": 13940,
+   "sel": "k1"
+  },
+  {
+   "domains": 20848,
+   "enforcing": 8539,
+   "sel": "mail"
+  },
+  {
+   "domains": 3759,
+   "enforcing": 2232,
+   "sel": "dk"
+  },
+  {
+   "domains": 786,
+   "enforcing": 556,
+   "sel": "s2"
+  }
+ ],
+ "distinct_lt1024": 2337,
+ "distinct_le512": 250,
+ "robustness": {
+  "generic_only_no_shared3": {
+   "1-1000": {
+    "dkim": 186,
+    "pct_weakest_le1024": 82.3
+   },
+   "all": {
+    "dkim": 168960,
+    "pct_weakest_le1024": 43.3
+   },
+   "1001-10000": {
+    "dkim": 1711,
+    "pct_weakest_le1024": 70.1
+   },
+   "10001-100000": {
+    "dkim": 15809,
+    "pct_weakest_le1024": 58.5
+   },
+   "100001-1000000": {
+    "dkim": 151254,
+    "pct_weakest_le1024": 41.4
+   }
+  },
+  "no_shared3": {
+   "1-1000": {
+    "dkim": 476,
+    "pct_weakest_le1024": 77.3
+   },
+   "all": {
+    "dkim": 379092,
+    "pct_weakest_le1024": 50.1
+   },
+   "1001-10000": {
+    "dkim": 4538,
+    "pct_weakest_le1024": 68.9
+   },
+   "10001-100000": {
+    "dkim": 42622,
+    "pct_weakest_le1024": 60.6
+   },
+   "100001-1000000": {
+    "dkim": 331456,
+    "pct_weakest_le1024": 48.4
+   }
+  },
+  "wildcard_domains": {
+   "revoked_echo": 4905,
+   "other": 16120,
+   "live_echo_one_key": 210
+  },
+  "wildcard_live_echo_records": 11600,
+  "weakest_eq768": 2177,
+  "any_768": 2184,
+  "weakest_le512": 380,
+  "wildcard_revoked_echo_records": 269446,
+  "revocation_records_total": 311549,
+  "shortcut_full_scale": {
+   "nx_domains": 380188,
+   "nx_but_keys": 47022,
+   "pct": 12.4
+  },
+  "pct_1024_of_distinct_moduli": 38.1,
+  "retry_domains": {
+   "cA": 143070,
+   "cB": 115060,
+   "total": 258130,
+   "source": "data/1m/c{A,B}/finish.log"
+  }
+ }
+}

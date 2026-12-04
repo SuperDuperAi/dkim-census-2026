@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is your email safe? Free DKIM, SPF and DMARC scan · DKIM Census 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231f4fd1%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27 font-weight=%27700%27%3EDK%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Free DKIM, SPF and DMARC checker. Finds 1024-bit and shared DKIM keys (55.9% of DKIM domains in the top million still have one) and says exactly what to fix. Runs in your browser.">
+<link rel="canonical" href="https://check.superduperai.co/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://check.superduperai.co/">
+<meta property="og:title" content="Is your email safe?">
+<meta property="og:description" content="Free DKIM, SPF and DMARC checker. Finds 1024-bit and shared DKIM keys (55.9% of DKIM domains in the top million still have one) and says exactly what to fix. Runs in your browser.">
+<meta property="og:image" content="https://check.superduperai.co/og.png">
+<link rel="alternate" type="text/plain" title="For AI agents" href="/llms.txt">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "DKIM Census checker", "url": "https://check.superduperai.co/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any (browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free DKIM, SPF and DMARC checker. Finds 1024-bit and shared DKIM keys (55.9% of DKIM domains in the top million still have one) and says exactly what to fix. Runs in your browser.", "creator": {"@type": "Organization", "name": "SuperDuperAI Corp.", "url": "https://superduperai.co"}, "author": {"@type": "Person", "name": "Rustam Salavatov", "url": "https://rustman.org", "sameAs": ["https://orcid.org/0009-0002-1620-1897", "https://github.com/fortunto2"]}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is a 1024-bit DKIM key safe?", "acceptedAnswer": {"@type": "Answer", "text": "Not for long. RFC 8301 requires verifiers to treat keys under 1024 bits as invalid, and recommends 2048 for signers. Scaled from the September 2026 GPU factoring records, one 1024-bit key costs roughly $17–32 million of rented GPU time to factor; that is a lot for one domain, but not for a key that tens of thousands of domains share. Rotating to 2048 bits takes minutes."}}, {"@type": "Question", "name": "What is a shared DKIM key?", "acceptedAnswer": {"@type": "Answer", "text": "Some email providers give many customers the same key. In December 2026 three 1024-bit keys were each published by more than 20,000 domains: Mailchimp's old mandrill record, Mailchimp's k1 key and Brevo's mail record. Factoring one of them once would let someone sign mail as every domain that publishes it."}}, {"@type": "Question", "name": "How do I find my DKIM selector?", "acceptedAnswer": {"@type": "Answer", "text": "Look at the DKIM-Signature header of a mail you sent: the s= tag is the selector, d= the domain. The key lives at selector._domainkey.yourdomain.com. This checker tries 61 common selectors; add yours to the command-line version with --selectors."}}, {"@type": "Question", "name": "How do I move to a 2048-bit key?", "acceptedAnswer": {"@type": "Answer", "text": "Generate a 2048-bit key in your mail provider (Google Workspace: Admin, Apps, Gmail, Authenticate email; Microsoft 365: Defender portal, DKIM), publish the new TXT record exactly as shown, check it is live, then switch signing to it and delete selectors you no longer use."}}, {"@type": "Question", "name": "Does this tool send email or store my domain?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your browser asks Cloudflare's public DNS for the same records a receiving mail server reads. Your domain is never sent to us or stored. We count visits and the verdict of each scan (ok, warning, problem), without cookies."}}, {"@type": "Question", "name": "My domain sends no email. What should it publish?", "acceptedAnswer": {"@type": "Answer", "text": "v=spf1 -all as SPF, v=DMARC1; p=reject as DMARC, and a null MX (MX 0 ., RFC 7505) so nobody tries to deliver mail to it. Then nobody can send mail that passes as your domain."}}]}]</script>
+<style>
+  :root { --ink:#111; --muted:#555; --bg:#fafaf7; --card:#fff; --line:#e4e2dc; --bad:#c62828; --warn:#b26a00; --ok:#2e7d32; --accent:#1f4fd1; }
+  * { box-sizing:border-box }
+  body { margin:0; font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg) }
+  main { max-width:760px; margin:0 auto; padding:48px 20px 80px }
+  .kicker { font-weight:700; color:var(--accent); letter-spacing:.04em; text-transform:uppercase; font-size:14px }
+  h1 { font-size:40px; line-height:1.1; margin:8px 0 12px }
+  .lede { font-size:20px; color:var(--muted); margin:0 0 28px }
+  form { display:flex; gap:10px }
+  input { flex:1; font:inherit; font-size:20px; padding:14px 16px; border:2px solid var(--line); border-radius:10px; background:#fff }
+  input:focus { outline:none; border-color:var(--accent) }
+  button { font:inherit; font-size:20px; font-weight:700; padding:14px 22px; border:0; border-radius:10px; background:var(--accent); color:#fff; cursor:pointer }
+  button:disabled { opacity:.5 }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-top:22px }
+  .verdict { font-size:26px; font-weight:800; margin:0 0 6px }
+  .bad { color:var(--bad) } .warn { color:var(--warn) } .ok { color:var(--ok) }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:17px }
+  td { padding:8px 6px; border-top:1px solid var(--line); vertical-align:top }
+  td:first-child { font-weight:700; white-space:nowrap; width:90px }
+  code { font:15px ui-monospace,Menlo,monospace; background:#f1efe8; padding:2px 5px; border-radius:5px; word-break:break-all }
+  ul.fix { padding-left:20px; margin:10px 0 0 } ul.fix li { margin:8px 0 }
+  .small { font-size:15px; color:var(--muted) }
+  a { color:var(--accent) }
+  .report { margin-top:18px } .report h3 { font-size:17px; margin:0 0 2px } .report p { margin:0 0 6px; font-size:15px; color:var(--muted) }
+  .report .cmd { align-items:flex-start } .report pre { white-space:pre-wrap; word-break:break-word; max-height:340px; overflow-y:auto }
+  .scan { font:15px ui-monospace,Menlo,monospace; background:#16181d; color:#9be29b; border-radius:14px; padding:18px 22px; margin-top:22px }
+  .scan .bar { height:6px; background:#2a2d35; border-radius:3px; margin-top:12px; overflow:hidden }
+  .scan .bar i { display:block; height:100%; width:0; background:#9be29b; transition:width .08s linear }
+  h2.sec { font-size:24px; margin:44px 0 6px }
+  .cmd { display:flex; align-items:center; gap:8px; margin:6px 0 }
+  .cmd pre { flex:1; margin:0; font:15px ui-monospace,Menlo,monospace; background:#16181d; color:#e8e6df; padding:11px 14px; border-radius:9px; overflow-x:auto; white-space:pre }
+  .cmd button, a.btn { font-size:14px; padding:9px 13px; border-radius:8px; white-space:nowrap }
+  a.btn { display:inline-block; background:var(--accent); color:#fff; font-weight:700; text-decoration:none }
+  .way { margin:18px 0 0 } .way h3 { font-size:17px; margin:0 0 2px } .way p { margin:0 0 4px; font-size:15px; color:var(--muted) }
+  ol.steps li, details { margin:10px 0 } details summary { font-weight:700; cursor:pointer } details p { margin:6px 0 0; color:var(--muted) }
+</style>
+<script defer src="https://analytics.superduperai.co/sda.js" data-source="dkim-check"></script>
+</head>
+<body>
+<main>
+  <div class="kicker">DKIM Census 2026</div>
+  <h1>Is your email safe?</h1>
+  <p class="lede">More than half of the top million websites still sign mail with 1024-bit RSA, and three
+    provider keys are each shared by over 20,000 domains. Scan your domain: a few seconds, nothing to install, nothing sent to us.</p>
+
+  <form id="f"><input id="d" placeholder="example.com" autocomplete="off" autocapitalize="off" spellcheck="false" required><button id="b">Scan</button></form>
+  <div id="out"></div>
+
+  <h2 class="sec" id="skill">Check from your terminal or your AI agent</h2>
+  <p class="small">The same check as a command-line tool and an agent skill. It reads public DNS only, lists every
+    finding with the exact record to change, and returns exit code 1 when something needs fixing. Add <code>--json</code> for scripts.</p>
+  <div class="way"><h3>No install (needs <a href="https://docs.astral.sh/uv/">uv</a>)</h3>
+    <div class="cmd"><pre>uv run https://check.superduperai.co/mail_check.py example.com</pre><button class="copy" data-copy="uv run https://check.superduperai.co/mail_check.py example.com">Copy</button></div></div>
+  <div class="way"><h3>Claude.ai or Claude Desktop</h3><p>Download the skill, then upload the zip under Skills in Claude's settings and ask "check example.com's email security".</p>
+    <a class="btn" href="/mail-auth-check.zip" download>Download skill (.zip)</a></div>
+  <div class="way"><h3>Claude Code</h3><p>Run these two commands inside Claude Code:</p>
+    <div class="cmd"><pre>/plugin marketplace add SuperDuperAi/dkim-census-2026</pre><button class="copy" data-copy="/plugin marketplace add SuperDuperAi/dkim-census-2026">Copy</button></div>
+    <div class="cmd"><pre>/plugin install mail-auth-check@superduperai</pre><button class="copy" data-copy="/plugin install mail-auth-check@superduperai">Copy</button></div></div>
+  <div class="way"><h3>Codex, Cursor and other agents</h3>
+    <div class="cmd"><pre>npx skills add SuperDuperAi/dkim-census-2026</pre><button class="copy" data-copy="npx skills add SuperDuperAi/dkim-census-2026">Copy</button></div></div>
+
+  <h2 class="sec" id="how">How to check your domain's email security</h2>
+  <ol class="steps">
+    <li><b>Type your domain above</b> (the part after @ in your email address). The checker reads your DKIM keys under 61 common selectors, your SPF and DMARC records and your mail servers.</li>
+    <li><b>Red: fix today.</b> A DKIM key shorter than 1024 bits, a key from the 2008 Debian OpenSSL bug (this page does not test for it: paste the key into <a href="https://badkeys.info">badkeys.info</a>), two SPF records, or <code>+all</code>.</li>
+    <li><b>Amber: plan it.</b> A 1024-bit key, a shared provider key, a missing DMARC record or <code>p=none</code>.</li>
+    <li><b>Green:</b> 2048-bit keys, one SPF record, DMARC in place. Check again after every change to your mail setup.</li>
+  </ol>
+  <p>The fixes, most urgent first: delete <code>mandrill._domainkey</code> if you have it; rotate every DKIM key to 2048 bits;
+    delete selectors you no longer sign with; publish DMARC with a working report address, read the reports for a few weeks, then move to
+    <code>quarantine</code> and <code>reject</code>; for a domain that sends no mail, publish <code>v=spf1 -all</code>, <code>v=DMARC1; p=reject</code> and a null MX (<code>MX 0 .</code>, RFC 7505).</p>
+
+  <h2 class="sec" id="faq">Questions</h2>
+  <details><summary>Is a 1024-bit DKIM key safe?</summary><p>Not for long. RFC 8301 requires verifiers to treat keys under 1024 bits as invalid, and recommends 2048 for signers. Scaled from the September 2026 GPU factoring records, one 1024-bit key costs roughly $17–32 million of rented GPU time to factor; that is a lot for one domain, but not for a key that tens of thousands of domains share. Rotating to 2048 bits takes minutes.</p></details>
+  <details><summary>What is a shared DKIM key?</summary><p>Some email providers give many customers the same key. In December 2026 three 1024-bit keys were each published by more than 20,000 domains: Mailchimp's old mandrill record, Mailchimp's k1 key and Brevo's mail record. Factoring one of them once would let someone sign mail as every domain that publishes it.</p></details>
+  <details><summary>How do I find my DKIM selector?</summary><p>Look at the DKIM-Signature header of a mail you sent: the s= tag is the selector, d= the domain. The key lives at selector._domainkey.yourdomain.com. This checker tries 61 common selectors; add yours to the command-line version with --selectors.</p></details>
+  <details><summary>How do I move to a 2048-bit key?</summary><p>Generate a 2048-bit key in your mail provider (Google Workspace: Admin, Apps, Gmail, Authenticate email; Microsoft 365: Defender portal, DKIM), publish the new TXT record exactly as shown, check it is live, then switch signing to it and delete selectors you no longer use.</p></details>
+  <details><summary>Does this tool send email or store my domain?</summary><p>No. Your browser asks Cloudflare's public DNS for the same records a receiving mail server reads. Your domain is never sent to us or stored. We count visits and the verdict of each scan (ok, warning, problem), without cookies.</p></details>
+  <details><summary>My domain sends no email. What should it publish?</summary><p>v=spf1 -all as SPF, v=DMARC1; p=reject as DMARC, and a null MX (MX 0 ., RFC 7505) so nobody tries to deliver mail to it. Then nobody can send mail that passes as your domain.</p></details>
+
+  <div class="card small">
+    <p>Runs in your browser. It asks Cloudflare's public DNS (<code>cloudflare-dns.com</code>) for the
+    same records a receiving mail server reads; nothing is sent to us and nothing is stored.
+    Selectors cannot be listed from DNS, so a key under a custom selector can be missed.</p>
+    <p>Do it yourself: <code>dig +short TXT mandrill._domainkey.example.com</code>. Command-line version and
+    agent skill: <a href="#skill">see above</a>. Debian-weak keys: <a href="https://badkeys.info">badkeys.info</a>.</p>
+    <p>By SuperDuperAI Corp. Paper: <em>How many 1024-bit DKIM keys are left?</em> (December 2026).</p>
+  </div>
+
+  <div class="card small" id="about">
+    <h2 style="font-size:18px;margin:0 0 8px">Who made this</h2>
+    <p><a href="https://rustman.org">Rustam Salavatov</a>, researcher
+      (<a href="https://orcid.org/0009-0002-1620-1897">ORCID</a>, <a href="https://github.com/fortunto2">GitHub</a>),
+      at <a href="https://superduperai.co">SuperDuperAI Corp.</a> (a public benefit corporation), USA:
+      a small AI lab that builds free tools for the community out of its research, here on RSA keys in email.
+      The measurement and the paper were made with AI agents (Claude, Anthropic) under his direction.</p>
+    <h2 style="font-size:18px;margin:16px 0 8px">Materials</h2>
+    <!-- One line per published item; add each only once it is live (docs/PUBLISH.md):
+         paper (arXiv), code + data (GitHub), archive (Zenodo DOI), blog post (/blog/), charts, slides, video. -->
+    <ul id="materials" style="margin:0;padding-left:20px">
+      <li>This checker: DKIM key sizes, the shared provider keys, SPF and DMARC, from public DNS.</li>
+      <li>Code, aggregate data and the paper: <a href="https://github.com/SuperDuperAi/dkim-census-2026">github.com/SuperDuperAi/dkim-census-2026</a></li>
+    </ul>
+  </div>
+</main>
+<script>
+// keep in sync with skills/mail-auth-check/scripts/selectors.txt
+const SELECTORS = "20161025 20210112 20230601 a1 amazonses brevo1 brevo2 cf2024-1 cm default default1 dk dkim dkim1 dkim2 email everlytickey1 everlytickey2 fm1 fm2 fm3 google google2048 hs1 hs2 k1 k2 k3 key1 key2 krs m1 mail mail1 mail2 mailjet mailo mandrill ml mta mte1 mte2 mx mxvault pm protonmail protonmail2 protonmail3 s1 s1024 s2 s2048 selector selector1 selector2 sig1 sm smtp smtp1 zendesk1 zendesk2".split(" ");
+// sha256 of the RSA modulus bytes; same table as mail_check.py
+const SHARED = {
+  "250a14c258c3d807cf52f88deeb866259205097bd7b52a1612a9e1a76038514f": "Mailchimp/Mandrill's old <code>mandrill</code> record, copied into 27,153 domains. Mandrill's current setup is <code>mte1</code>/<code>mte2</code> (2048-bit): if your mail headers still show <code>s=mandrill</code>, add those in Mandrill first, then delete this record.",
+  "413bf06adbef1c63b77d939fbde81feb08bbc0de826f9547c7118f72131d5f55": "Mailchimp's <code>k1</code> key, shared by 23,851 domains through a CNAME. Only Mailchimp can rotate it.",
+  "3d0ad0e10f84d375fdc3887ff5dfa72a53fdc436f2dbd866544646f78c9a6f1f": "Brevo's <code>mail</code> record, copied into 20,848 domains. Re-authenticate the domain in Brevo, or delete it if unused.",
+};
+
+async function txt(name) {
+  const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=TXT`, { headers: { accept: "application/dns-json" } });
+  if (!r.ok) throw new Error("DNS lookup failed");
+  const j = await r.json();
+  return (j.Answer || []).filter(a => a.type === 16).map(a => a.data.replace(/^"|"$/g, "").replace(/"\s*"/g, ""));
+}
+async function mx(d) {
+  const r = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(d)}&type=MX`, { headers: { accept: "application/dns-json" } });
+  const j = await r.json();
+  return (j.Answer || []).filter(a => a.type === 15).map(a => a.data.split(" ").pop().replace(/\.$/, ""));
+}
+function tags(rec) {
+  const o = {};
+  for (const part of rec.split(";")) { const i = part.indexOf("="); if (i > 0) o[part.slice(0, i).trim().toLowerCase()] = part.slice(i + 1).replace(/\s+/g, ""); }
+  return o;
+}
+// minimal DER walk: SubjectPublicKeyInfo -> BIT STRING -> RSAPublicKey -> modulus
+function derLen(b, i) { let l = b[i++]; if (l & 0x80) { const n = l & 0x7f; l = 0; for (let k = 0; k < n; k++) l = l * 256 + b[i++]; } return [l, i]; }
+function rsaModulus(der) {
+  let i = 0, l;
+  if (der[i++] !== 0x30) return null; [l, i] = derLen(der, i);
+  if (der[i] === 0x30) {                                   // SPKI: skip AlgorithmIdentifier, enter BIT STRING
+    i++; [l, i] = derLen(der, i); i += l;
+    if (der[i++] !== 0x03) return null; [l, i] = derLen(der, i); i++;
+    if (der[i++] !== 0x30) return null; [l, i] = derLen(der, i);
+  }                                                        // else: bare PKCS#1 RSAPublicKey
+  if (der[i++] !== 0x02) return null; [l, i] = derLen(der, i);
+  let n = der.slice(i, i + l); while (n.length && n[0] === 0) n = n.slice(1);
+  return n;
+}
+async function key(rec) {
+  const p = tags(rec).p;
+  if (p === undefined) return { err: "no key in record" };
+  if (p === "") return { revoked: true };
+  let der; try { der = Uint8Array.from(atob(p), c => c.charCodeAt(0)); } catch { return { err: "unreadable key" }; }
+  if ((tags(rec).k || "rsa") === "ed25519") return { bits: 256, alg: "ed25519" };
+  const n = rsaModulus(der);
+  if (!n) return { err: "unreadable key" };
+  const bits = (n.length - 1) * 8 + (32 - Math.clz32(n[0]));
+  const fp = [...new Uint8Array(await crypto.subtle.digest("SHA-256", n))].map(x => x.toString(16).padStart(2, "0")).join("");
+  return { bits, alg: "rsa", shared: SHARED[fp] };
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function check(d) {
+  const [mxs, root, dm, wild] = await Promise.all([mx(d), txt(d), txt("_dmarc." + d), txt("zz-no-such-selector-7q._domainkey." + d)]);
+  const spf = root.filter(r => /^v=spf1/i.test(r)), dmarc = dm.find(r => /^v=dmarc1/i.test(r));
+  const recs = await Promise.all(SELECTORS.map(s => txt(`${s}._domainkey.${d}`).then(rs => [s, rs]).catch(() => [s, []])));
+  const keys = [], fix = [];
+  for (const [s, rs] of recs) for (const r of rs) {
+    if (!/p=/.test(r.replace(/\s/g, "")) || wild.includes(r)) continue;  // *._domainkey echoes every selector
+    const k = { sel: s, ...(await key(r)) }; keys.push(k);
+    if (k.err) fix.push(["warn", `DKIM <code>${s}</code>: ${k.err}.`]);
+    else if (k.shared) fix.push(["bad", `DKIM <code>${s}</code>: shared 1024-bit provider key. ${k.shared}`]);
+    else if (k.alg === "rsa" && k.bits < 1024) fix.push(["bad", `DKIM <code>${s}</code>: ${k.bits}-bit RSA, cheap to factor. Rotate to 2048 now.`]);
+    else if (k.alg === "rsa" && k.bits < 2048) fix.push(["warn", `DKIM <code>${s}</code>: ${k.bits}-bit RSA. Rotate to 2048, or delete the record if nothing signs with it.`]);
+  }
+  if (wild.length) keys.push({ sel: "*", ...(await key(wild[0])) });
+  if (spf.length > 1) fix.push(["bad", `${spf.length} SPF records: receivers treat this as an error and every SPF check fails. Merge them into one.`]);
+  else if (!spf.length) fix.push(["warn", mxs.length ? "No SPF record." : "No SPF record. This domain gets no mail: publish <code>v=spf1 -all</code>."]);
+  else if (/\+all\s*$/.test(spf[0])) fix.push(["bad", "SPF ends in <code>+all</code>: anyone may send as this domain."]);
+  if (!dmarc) fix.push(["warn", mxs.length ? "No DMARC record. Start with <code>v=DMARC1; p=none; rua=mailto:…</code> (Cloudflare DMARC Management gives a free report address), then move to reject." : "No DMARC record. A domain that sends no mail can publish <code>v=DMARC1; p=reject</code> right away."]);
+  else if (!/rua=/i.test(dmarc) && mxs.length) fix.push(["warn", "DMARC has no <code>rua=</code> address, so nobody sees the reports."]);
+  if (!keys.length && mxs.length) fix.push(["warn", `No DKIM key under ${SELECTORS.length} common selectors. Your provider may use a custom one.`]);
+  return { mxs, spf, dmarc, keys, fix };
+}
+
+document.getElementById("f").onsubmit = async e => {
+  e.preventDefault();
+  const d = document.getElementById("d").value.trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/\.$/, "");
+  const out = document.getElementById("out"), b = document.getElementById("b");
+  b.disabled = true;
+  out.innerHTML = `<div class="scan"><div>&gt; scanning <b>${esc(d)}</b></div><div id="tick">&gt; …</div><div class="bar"><i id="pb"></i></div></div>`;
+  const names = [...SELECTORS.map(x => `${x}._domainkey`), "SPF", "_dmarc", "MX"];
+  let i = 0; const t0 = Date.now();
+  const timer = setInterval(() => {  // antivirus-style ticker; the lookups run in parallel underneath
+    const tk = document.getElementById("tick"), pb = document.getElementById("pb");
+    if (tk) tk.textContent = `> ${names[i % names.length]}.${d}`;
+    if (pb) pb.style.width = `${Math.min(96, ++i / names.length * 100)}%`;
+  }, 25);
+  try {
+    const r = await check(d);
+    await new Promise(res => setTimeout(res, Math.max(0, 1500 - (Date.now() - t0))));
+    clearInterval(timer);
+    const worst = r.fix.some(f => f[0] === "bad") ? "bad" : r.fix.length ? "warn" : "ok";
+    if (window.sda) sda("scan_done", { tool: "email-check", verdict: worst, via: viaLink ? "link" : "form" });  // never the domain
+    viaLink = false;
+    const head = { bad: "✗ Fix this now", warn: "⚠ Worth fixing", ok: "✓ Looks good" }[worst];
+    const ks = r.keys.map(k => (k.sel === "*" ? (k.revoked ? "every selector revoked (<code>*._domainkey</code>)" : `<code>*._domainkey</code> ${k.bits || "?"}-bit`) : `<code>${esc(k.sel)}</code> ${k.revoked ? "revoked" : k.bits ? k.bits + "-bit" : "?"}`)).join(", ") || "none found";
+    out.innerHTML = `<div class="card"><p class="verdict ${worst}">${head}: ${esc(d)}</p>
+      ${r.fix.length ? `<ul class="fix">${r.fix.map(([c, t]) => `<li class="${c}">${t}</li>`).join("")}</ul>` : (r.mxs.length ? "<p>DKIM keys are 2048-bit or stronger, SPF and DMARC are in place.</p>" : "<p>This domain sends no mail and says so: nobody can send mail as it.</p>")}
+      <table><tr><td>DKIM</td><td>${ks}</td></tr><tr><td>SPF</td><td>${r.spf.map(s => `<code>${esc(s)}</code>`).join("<br>") || "none"}</td></tr>
+      <tr><td>DMARC</td><td>${r.dmarc ? `<code>${esc(r.dmarc)}</code>` : "none"}</td></tr><tr><td>Mail</td><td>${r.mxs.map(esc).join(", ") || "no MX: receives no mail"}</td></tr></table>
+      ${r.fix.length ? `<div class="report"><h3>Send this to whoever runs your mail, or paste it into your AI agent</h3>
+        <p>The findings, how to fix them and a link to re-check, as plain text.</p>
+        <div class="cmd"><pre>${esc(report(d, r))}</pre><button class="copy">Copy</button></div></div>` : ""}</div>`;
+  } catch (err) { clearInterval(timer); out.innerHTML = `<div class="card bad">Lookup failed: ${esc(String(err.message))}. Try again.</div>`; }
+  b.disabled = false;
+};
+
+// one handler for every Copy button, including the ones a scan adds later
+document.addEventListener("click", e => {
+  const b = e.target.closest("button.copy"); if (!b) return;
+  e.preventDefault();
+  const text = b.dataset.copy ? b.dataset.copy.replace(/&lt;/g, "<").replace(/&amp;/g, "&") : b.previousElementSibling.textContent;
+  navigator.clipboard.writeText(text).then(() => { b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1500); });
+});
+
+// plain-text report of a scan with findings: what is wrong, how to fix, where to re-check
+function report(d, r) {
+  const plain = h => { const el = document.createElement("div"); el.innerHTML = h.replace(/<code>(.*?)<\/code>/g, "`$1`"); return el.textContent; };
+  const url = `https://check.superduperai.co/?d=${d}`;
+  const dkim = r.fix.some(([, t]) => t.startsWith("DKIM"));
+  const steps = [
+    dkim && "DKIM: in the mail provider's console generate a 2048-bit key under a new selector, publish its TXT record exactly as shown, check it is live in DNS, switch signing to it, then delete the old record. For a copied `mandrill._domainkey` record: set up Mandrill's `mte1`/`mte2` first if mail still goes out signed `s=mandrill`, then delete it.",
+    r.fix.some(([, t]) => /SPF/.test(t)) && "SPF: keep exactly one `v=spf1` TXT record on the domain; never end it in `+all`.",
+    r.fix.some(([, t]) => /DMARC/.test(t)) && "DMARC: publish `_dmarc` with a working `rua=` report address, read the reports for two to four weeks, then move from `p=none` to `quarantine` and `reject`.",
+  ].filter(Boolean);
+  return [
+    `Email security findings for ${d} (scanned ${new Date().toISOString().slice(0, 10)}, ${url})`,
+    "", ...r.fix.map(([c, t], i) => `${i + 1}. [${c === "bad" ? "urgent" : "fix"}] ${plain(t)}`),
+    "", "How to fix:", ...steps.map(x => `- ${x}`),
+    "", `Re-check after the change: ${url}`,
+    "For an AI agent: the mail-auth-check skill checks the domain from public DNS and explains each fix.",
+    `Run: uv run https://check.superduperai.co/mail_check.py ${d}`,
+    "Skill: https://check.superduperai.co/mail-auth-check.zip, or in Claude Code: /plugin marketplace add SuperDuperAi/dkim-census-2026",
+  ].join("\n");
+}
+
+// ?d=example.com pre-fills and runs the check (a read-only DNS lookup in the visitor's browser)
+const pre = new URLSearchParams(location.search).get("d");
+var viaLink = !!pre;
+if (pre && /^[a-z0-9.-]{1,253}$/i.test(pre)) { document.getElementById("d").value = pre; document.getElementById("f").requestSubmit(); }
+</script>
+</body>
+</html>

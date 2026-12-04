@@ -1,0 +1,9 @@
+# Voice: Cartesia stock voice Marian (26403c37…), sonic-3, sped x1.15 by vo/mix.py. Voice-over, ~125 words, ~55 s at 140 wpm. [s] = scene start in seconds. Numbers: data/1m/numbers.json (4 Dec 2026).
+[0]  This week everyone asked: did AI just break RSA? It didn't.
+[7]  But we went looking for where old RSA keys still matter, and found something simpler.
+[12] We read the email-signing keys of the top million websites. For more than half, the weakest key is still 1024-bit RSA.
+[17] Many don't even have their own. One Mailchimp key, published in DNS, signs for twenty-seven thousand websites, some of the biggest on the internet.
+[28] Four providers hold well over half of all 1024-bit keys. (spoken: "ten twenty-four bit")
+[38] Breaking one such key still costs tens of millions of dollars in compute. But you pay once, and then you can sign mail as every domain that publishes it.
+[48] The fix takes minutes: delete old selectors, rotate to 2048 bits.
+[55] Check your own domain at superduperai dot co. The paper, data and code are open.

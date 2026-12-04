@@ -58,7 +58,7 @@ companies, not for a competitor or a spammer. Nobody has published a 1024-bit fa
 But four things have changed:
 
 - **It got cheaper this year.** The September records were set on rented GPUs with code that AI
-  agents wrote. Ten years ago the same job meant a supercomputer and a team of specialists; now it
+  agents wrote. Ten years ago the same job meant a supercomputer and a group of specialists; now it
   is a cloud bill. These costs only go one way.
 - **A shared key splits the bill.** $19M for one key is a lot. Spread over the 27,153 domains that
   publish Mailchimp's old `mandrill` record, it is about $700 a domain. If your DNS holds one of the

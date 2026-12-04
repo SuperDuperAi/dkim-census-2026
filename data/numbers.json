@@ -20,12 +20,12 @@
    "weakest_le1024": 3388,
    "weakest_lt1024": 73,
    "weakest_le512": 24,
-   "strongest_le1024": 972,
-   "stale_mix": 2416,
+   "strongest_le1024": 965,
+   "stale_mix": 2423,
    "weakest_le1024_enforcing": 2481,
    "pct_weakest_le1024": 73.6,
-   "pct_strongest_le1024": 21.1,
-   "pct_stale_mix": 52.5,
+   "pct_strongest_le1024": 21.0,
+   "pct_stale_mix": 52.7,
    "pct_dkim": 51.1
   },
   "10001-100000": {
@@ -34,12 +34,12 @@
    "weakest_le1024": 28862,
    "weakest_lt1024": 448,
    "weakest_le512": 104,
-   "strongest_le1024": 9844,
-   "stale_mix": 19018,
+   "strongest_le1024": 9650,
+   "stale_mix": 19212,
    "weakest_le1024_enforcing": 17674,
    "pct_weakest_le1024": 66.3,
-   "pct_strongest_le1024": 22.6,
-   "pct_stale_mix": 43.7,
+   "pct_strongest_le1024": 22.2,
+   "pct_stale_mix": 44.1,
    "pct_dkim": 48.4
   },
   "100001-1000000": {
@@ -48,12 +48,12 @@
    "weakest_le1024": 184917,
    "weakest_lt1024": 2028,
    "weakest_le512": 251,
-   "strongest_le1024": 79747,
-   "stale_mix": 105168,
+   "strongest_le1024": 77656,
+   "stale_mix": 107259,
    "weakest_le1024_enforcing": 85606,
    "pct_weakest_le1024": 54.3,
-   "pct_strongest_le1024": 23.4,
-   "pct_stale_mix": 30.9,
+   "pct_strongest_le1024": 22.8,
+   "pct_stale_mix": 31.5,
    "pct_dkim": 37.9
   },
   "all": {
@@ -62,12 +62,12 @@
    "weakest_le1024": 217560,
    "weakest_lt1024": 2561,
    "weakest_le512": 380,
-   "strongest_le1024": 90666,
-   "stale_mix": 126892,
+   "strongest_le1024": 88374,
+   "stale_mix": 129184,
    "weakest_le1024_enforcing": 106093,
    "pct_weakest_le1024": 55.9,
-   "pct_strongest_le1024": 23.3,
-   "pct_stale_mix": 32.6,
+   "pct_strongest_le1024": 22.7,
+   "pct_stale_mix": 33.2,
    "pct_dkim": 38.9
   },
   "1-10000": {
@@ -76,12 +76,12 @@
    "weakest_le1024": 3781,
    "weakest_lt1024": 85,
    "weakest_le512": 25,
-   "strongest_le1024": 1075,
-   "stale_mix": 2706,
+   "strongest_le1024": 1068,
+   "stale_mix": 2713,
    "weakest_le1024_enforcing": 2813,
    "pct_weakest_le1024": 74.4,
-   "pct_strongest_le1024": 21.1,
-   "pct_stale_mix": 53.2,
+   "pct_strongest_le1024": 21.0,
+   "pct_stale_mix": 53.4,
    "pct_dkim": 50.9
   }
  },
@@ -188,5 +188,6 @@
    "total": 258130,
    "source": "data/1m/c{A,B}/finish.log"
   }
- }
+ },
+ "rescan_applied": "brevo1/brevo2/m1 re-query of 4 Dec 2026 (press/rescan_selectors.json)"
 }

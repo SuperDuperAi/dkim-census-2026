@@ -24,13 +24,14 @@ SuperDuperAI Corp. (a public benefit corporation), USA\\
 \maketitle
 
 \begin{abstract}
-AI-assisted cryptanalysis results reported in November 2026 drew attention back to weak
-cryptography~\cite{nextgov26}. None of them factors an RSA key. The nearest one that bears on RSA is a theoretical
+We measure how many popular domains still sign mail with 1024-bit RSA keys, and how many of those
+keys are shared. AI-assisted cryptanalysis results reported in November 2026 drew attention back to weak
+cryptography~\cite{nextgov26}; none of them factors an RSA key. The nearest one that bears on RSA is a theoretical
 working paper that lowers the leading-order cost of factoring \emph{many} keys of one size after a
 shared precomputation. Such methods pay off only against a large public population of same-size
 keys of value. DomainKeys Identified Mail (DKIM) is one of the largest, and we measure it.
 Querying 55 common selectors for every domain of the Tranco top million (list \texttt{94LZ2}) on
-4 December 2026, we find live DKIM keys for 389{,}328 domains. Under those selectors, for 55.9\%
+4 December 2026, we find live DKIM keys for 389{,}328 domains. For 55.9\%
 of them the weakest published key is 1024 bits or shorter, and 22.7\% publish nothing stronger.
 The first share rises with popularity: 74.4\% in the top ten thousand, 81.4\% in the top thousand,
 where domains also publish about twice as many keys. The gradient survives when only generic
@@ -61,7 +62,7 @@ falls from one GNFS run to $1/M + 1/58.5$ of a run, within a factor of two of $1
 $M$ exceeds about sixty. For much larger populations the classical factorisation factory of
 Coppersmith~\cite{coppersmith93,batchnfs}, with a larger precomputation, is cheaper per key
 still. Either way, the per-key price of a large population of same-size keys is a fraction of
-one factorisation. What such a population looks like in practice is the question we measure.
+one factorisation. What such a population looks like in practice is the question we measure. Our finding is that the exposure comes less from batching than from sharing: the dominant risk is one ordinary factorisation of a provider key, not a factory over 228{,}034 per-domain keys.
 
 DKIM~\cite{rfc6376} is that place. A domain publishes RSA public keys under
 \texttt{<selector>.\allowbreak\_domainkey.\allowbreak<domain>}; receivers fetch the key named in a signature and,
@@ -160,7 +161,7 @@ report fingerprints and counts only.
 moduli. As a known-answer control the implementation is first run on 200 random 512-bit moduli
 with one planted shared 256-bit prime: it reports exactly the planted pair.
 \subsection*{Ethical considerations}
-\emph{Scan.} We read only public DNS records: about 75 million queries (58 names for each of the
+\emph{Scan.} We read only public DNS records: about 73 million queries (58 names for each of the
 million domains, plus the second pass over 258{,}130 domains), sent by our own caching resolvers on
 two AWS hosts at a peak of about 5{,}000 queries per second per host, spread over the authoritative
 servers of a million zones. The hosts carried no reverse-DNS name or opt-out page;
@@ -182,7 +183,7 @@ A Debian-weak key can be forged by anyone with no computation, so on 4 December 
 operators of all \DEBdom{} such domains (\S\ref{sec:weak}) at their published security, abuse or
 postmaster addresses, each with the record concerned and the fix. Keys of 512 bits or fewer cost
 little to factor, but RFC~8301 tells verifiers to reject them; their 380 operators were not written
-to individually. This paper went public on 5 December 2026.
+to individually. This paper went public on 5 December 2026. The window is under a day because every key concerned was already readable in public DNS, the Debian-weak keys were already in public blocklists, and the shared-key risk needs a factorisation that we did not perform and that nobody has published.
 
 \section{Results}
 \paragraph{Prevalence.} 389{,}328 of the million domains (38.9\%) publish at least one live key
@@ -192,7 +193,7 @@ under our selectors. Table~\ref{tab:rank} and Figure~\ref{fig:rank} split them b
 extra key is another chance of a weak one. At a fixed count most of the gradient closes (among
 domains with four keys, 89.8\% against 81.3\%), so the number of senders a domain uses explains
 much of it; we did not measure key age or adoption date. Two checks address the selector list.
-Removing the three shared keys of Table~\ref{tab:shared} leaves 379{,}092 DKIM domains, 50.1\%
+Removing the three shared keys of Table~\ref{tab:shared} (its first three rows) leaves 379{,}092 DKIM domains, 50.1\%
 with a weakest key of at most 1024 bits (77.3\% in the top thousand, 48.4\% below rank
 100{,}000). Counting only generic selectors (no large provider's fixed name) and removing the same
 three keys leaves 168{,}960 domains, 43.3\% of them at 1024 bits or fewer: 82.3\%, 70.1\%,
@@ -226,8 +227,7 @@ group). Keys flagged as testing (\texttt{t=y}) are counted like any other.}\labe
 
 \begin{figure}[h]\centering
 \includegraphics[width=0.85\linewidth]{fig_rank.pdf}
-\caption{DKIM domains by their weakest live RSA key, per Tranco rank bucket. The share whose
-weakest key is 1024 bits or fewer is highest at the top ranks, where domains publish more keys.}\label{fig:rank}
+\caption{DKIM domains by their weakest live RSA key, per Tranco rank bucket (in-bar labels: the 1024-bit segment only). Together with the shorter keys, the share at 1024 bits or fewer is 81.4\%, 73.6\%, 66.3\% and 54.3\%: highest at the top ranks, where domains publish more keys.}\label{fig:rank}
 \end{figure}
 
 \paragraph{Keys.} The 906{,}966 live key records (domain, selector) split into 561{,}243 of
@@ -242,19 +242,20 @@ DNS against an active scan of popular domains), so the two numbers are not a tre
 
 \paragraph{DMARC.} An aligned DKIM pass satisfies DMARC, so a forged signature is as good as a
 real one at a receiver that enforces the policy. Of the 214{,}999 domains whose weakest key is
-exactly 1024 bits, 105{,}027 (48.9\%) publish \texttt{p=reject} or \texttt{p=quarantine}. That is more than among domains whose keys are all 2048 bits or longer (39.4\%, Figure~\ref{fig:dmarc}): the domains with the weakest keys are not the ones that left DMARC off. This is
-how ``enforcing'' is counted throughout. We did not consider \texttt{pct} or the test flag
+exactly 1024 bits, 105{,}027 (48.9\%) publish \texttt{p=reject} or \texttt{p=quarantine}. That is more than among domains whose keys are all 2048 bits or longer (39.4\%, Figure~\ref{fig:dmarc}): the domains with the weakest keys are not the ones that left DMARC off.
+
+\paragraph{Counting enforcement.} The figures above are how ``enforcing'' is counted throughout. We did not consider \texttt{pct} or the test flag
 \texttt{t=y}. RFC~9989~\cite{rfc9989} (May 2026) obsoleted RFC~7489, removed \texttt{pct} and added
 \texttt{t=y}, under which a receiver lowers \texttt{reject} to \texttt{quarantine} and
 \texttt{quarantine} to \texttt{none}. Not counting records with \texttt{pct} below 100 lowers the enforcing count over all DKIM domains from 173{,}793 to 165{,}483, and for the three shared keys by 5--6\% (Table~\ref{tab:shared}); \texttt{t=y} was not captured by the scan.
 
 \begin{figure}[h]\centering
 \includegraphics[width=0.85\linewidth]{fig_dmarc.pdf}
-\caption{DMARC policy of DKIM domains by their weakest published key. Half of the domains whose weakest key is 1024 bits enforce DMARC, so a forged signature for them would be delivered.}\label{fig:dmarc}
+\caption{DMARC policy of DKIM domains by their weakest published key. Of the domains whose weakest key is 1024 bits, 48.9\% publish an enforcing policy, so a forged signature for them could pass DMARC at a receiver that enforces it.}\label{fig:dmarc}
 \end{figure}
 
 \paragraph{Below 1024 bits.} 2{,}561 domains (85 in the top ten thousand) publish a key shorter
-than the RFC~8301 floor. For 2{,}177 of them the weakest key is 768-bit, a size first factored in public in 2009.
+than the RFC~8301 floor. For 2{,}177 of them the weakest key is 768-bit, a size first factored in public in 2009--10.
 In all, 380 domains publish a key of 512 bits or fewer, on 250 distinct moduli. In 2015 a 512-bit key could be
 factored in about four hours for about \$75 on rented machines~\cite{valenta16}; we factored none. One
 512-bit modulus under the \texttt{dk} selector is shared by 97 domains. RFC~8301 says verifiers must not consider such signatures valid, a permanent failure. Still, in two
@@ -281,7 +282,7 @@ When many domains publish one modulus, one
 factorisation forges signatures for all of them. 504 distinct 1024-bit moduli are each published
 by ten or more domains, 77{,}506 domains in all. Three of them dominate (Table~\ref{tab:shared});
 together they are published by 62{,}700 distinct domains (8{,}731 publish more than one: 6{,}344 both
-Mailchimp keys, 2{,}808 a Mailchimp key and the Brevo key).
+Mailchimp keys, 2{,}808 a Mailchimp key and the Brevo key; 421 publish all three and are counted in both).
 Figure~\ref{fig:shared} shows how concentrated this is: of 228{,}034 distinct 1024-bit moduli,
 the three largest cover 29\% of the 216{,}368 domains that publish a 1024-bit key, the next 97
 together add 4\%, and 221{,}903 moduli belong to one domain each.

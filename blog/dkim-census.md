@@ -50,6 +50,28 @@ Mac minis, plus a few hundred H100 servers for the final matrix step, which need
 
 ![What it would take to factor one 1024-bit key in 30 days. Starred rows are estimates, not measurements](img/fleet-30-days.png)
 
+## "Nobody is going to break my key"
+
+Most owners we wrote to will think this. For a key of their own, at 1024 bits, they are right
+today: a month of 1,400 H100 servers is a budget for a state agency or one of the largest cloud
+companies, not for a competitor or a spammer. Nobody has published a 1024-bit factorisation yet.
+But four things have changed:
+
+- **It got cheaper this year.** The September records were set on rented GPUs with code that AI
+  agents wrote. Ten years ago the same job meant a supercomputer and a team of specialists; now it
+  is a cloud bill. These costs only go one way.
+- **A shared key splits the bill.** $19M for one key is a lot. Spread over the 27,153 domains that
+  publish Mailchimp's old `mandrill` record, it is about $700 a domain. If your DNS holds one of the
+  three shared keys, your key is only as safe as the most valuable domain next to it.
+- **Some keys cost nothing.** Keys from the 2008 Debian bug can be forged today by anyone, for free.
+  A 512-bit key took four hours and about $75 of rented machines back in 2015.
+- **A signature lives longer than the key.** DKIM signatures are checked years later to prove that
+  a leaked email is genuine. Mail signed today with a 1024-bit key can be forged, or denied, once
+  that key falls.
+
+Rotating to 2048 bits is a DNS change and a click in your mail provider. It costs less than
+reading this post.
+
 Two smaller findings are urgent today. 380 domains publish keys of 512 bits or less, which
 can be factored for about a hundred dollars. And 99 domains publish keys made by the 2008
 Debian OpenSSL bug: their private keys are public, so their signatures can be forged now. We

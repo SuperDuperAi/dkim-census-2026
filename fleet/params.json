@@ -34,11 +34,11 @@
   },
   "RTX 5090": {
    "gpus_per_unit": 1,
-   "rel_speed": 0.53,
-   "measured": false,
-   "rent_per_gpu_h": 0.49,
+   "rel_speed": 1.07,
+   "measured": true,
+   "rent_per_gpu_h": 0.52,
    "buy_per_unit": 3000,
-   "cap_note": "bandwidth 1.79 TB/s; sieving only"
+   "cap_note": "measured on vast.ai 4 Dec 2026: 1.07x H100 at q=6e9 and 3e10 (two points), identical relations; sieving only"
   },
   "RTX 4090": {
    "gpus_per_unit": 1,

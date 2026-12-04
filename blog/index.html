@@ -33,9 +33,9 @@ websites. We found DKIM on 389,328 domains, and for 55.9% of them the weakest ke
 <li>Brevo's <code>mail</code> record, copied into 20,848 domains.</li>
 </ul>
 <p>That is 62,700 domains in all, among them some of the largest brands on the web. Breaking a
-1024-bit key still costs tens of millions of dollars, but less than a year ago: in September two
+1024-bit key still costs millions of dollars, but less than a year ago: in September two
 teams factored RSA challenge numbers on GPUs with code written by AI agents, and scaled to 1024
-bits their runs come to about $17–32M of rented GPU time. Paid once, it would let the attacker sign mail that passes DKIM and
+bits their runs come to about $17–32M of rented data-centre GPU time, or about $9M with gaming cards (below). Paid once, it would let the attacker sign mail that passes DKIM and
 DMARC as every one of those domains. Researchers found shared Mailchimp keys like these in 2022.
 They are still there.</p>
 <p>Out of 228,034 distinct 1024-bit keys, those three cover 29% of every domain that still has a
@@ -47,9 +47,11 @@ more than among domains with only 2048-bit keys, so a forged signature would lan
 <p>How big is "a large GPU fleet"? We measured how fast H100, H200 and B200 GPUs sieve, the slow step of
 the factoring algorithm, and asked what it takes to break one key in a month. About 1,400 eight-GPU
 H100 servers, rented for about $19M. Faster GPUs do not make it cheaper: a B200 server sieves 1.45 times
-as fast but rents for three times the price. Gaming cards and Mac minis are rough guesses (we could not
-measure them), and they show why the attack still needs a data centre: 14,000 RTX 5090s, or 200,000
-Mac minis, plus a few hundred H100 servers for the final matrix step, which needs NVLink.</p>
+as fast but rents for three times the price. A gaming card does: on 4 December we rented one RTX 5090
+for $0.52 an hour, and it sieved 1.07 times as fast as an H100, with identical results (two test points).
+About 6,900 of them for the sieving, plus a few hundred H100 servers for the final matrix step, which
+needs NVLink, bring the bill to about $9M. Supply is the limit: the marketplace we used listed 57 RTX 5090s
+that day. The RTX 4090 and Mac mini rows are rough guesses; we could not measure them.</p>
 <figure><img src="img/fleet-30-days.png" alt="What it would take to factor one 1024-bit key in 30 days. Starred rows are estimates, not measurements"><figcaption>What it would take to factor one 1024-bit key in 30 days. Starred rows are estimates, not measurements</figcaption></figure>
 <h2>"Nobody is going to break my key"</h2>
 <p>Most owners we wrote to will think this. For a key of their own, at 1024 bits, they are right
@@ -60,8 +62,8 @@ But four things have changed:</p>
 <li><strong>It got cheaper this year.</strong> The September records were set on rented GPUs with code that AI
   agents wrote. Ten years ago the same job meant a supercomputer and a group of specialists; now it
   is a cloud bill. These costs only go one way.</li>
-<li><strong>A shared key splits the bill.</strong> $19M for one key is a lot. Spread over the 27,153 domains that
-  publish Mailchimp's old <code>mandrill</code> record, it is about $700 a domain. If your DNS holds one of the
+<li><strong>A shared key splits the bill.</strong> $9–19M for one key is a lot. Spread over the 27,153 domains that
+  publish Mailchimp's old <code>mandrill</code> record, it is $330–700 a domain. If your DNS holds one of the
   three shared keys, your key is only as safe as the most valuable domain next to it.</li>
 <li><strong>Some keys cost nothing.</strong> Keys from the 2008 Debian bug can be forged today by anyone, for free.
   A 512-bit key took four hours and about $75 of rented machines back in 2015.</li>

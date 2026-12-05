@@ -85,8 +85,9 @@ def draw(rows: list[dict], days: float, out: str, note: str) -> None:
              frameon=False, loc="upper right", fontsize=9)
     for ax in (a, b):
         ax.set_ylim(-0.7, len(rows) - 0.3)
-    fig.text(0.01, 0.01, note, fontsize=8, color=MUTED)
-    fig.tight_layout(rect=(0, 0.1 if len(rows) < 4 else 0.04, 1, 1))
+    import textwrap
+    fig.text(0.01, 0.01, textwrap.fill(note, 170), fontsize=8, color=MUTED)
+    fig.tight_layout(rect=(0, 0.13 if len(rows) < 4 else 0.07, 1, 1))
     fig.savefig(out, dpi=170)
 
 

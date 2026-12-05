@@ -41,6 +41,27 @@ more than among domains with only 2048-bit keys, so a forged signature would lan
 
 ![DMARC policy by weakest key: 49% of 1024-bit domains enforce reject or quarantine](img/dmarc-by-key.png)
 
+## What someone could do with a broken key
+
+A valid DKIM signature is the check that tells a forgery from the real thing: mail filters use it, and
+so do journalists, who verify leaked mail by its signature (that is how the 2016 Podesta emails were
+confirmed). Whoever holds the private key passes that check. Five scenarios, all invented:
+
+- **Elections.** Two days before a vote, a campaign's mail leaks: real messages mixed with fakes. The
+  fakes carry valid signatures, so nobody can tell them apart before polling day.
+- **Banking.** A finance clerk wires $25 million after an urgent, confidential request from the CFO,
+  signed by the company's own domain.
+- **Markets.** A drugmaker's real domain sends newsrooms a signed press release: insulin is free from
+  today. The story runs, and the stock falls before the denial.
+- **Journalism.** A reporter is "proven" to have taken a bribe by an email from her own newsroom's domain.
+- **Everyone.** Every customer of an exchange gets "move your funds to the new wallet" from the
+  exchange's real address, all at once.
+
+Each of these has happened with other tools: hacked accounts, look-alike domains, deepfakes. A broken
+key would let them pass the one check that catches them, and it works backwards too: a real email can
+be dismissed as "possibly forged". None of it has happened with a factored DKIM key; the rest of this
+post is about what that would cost.
+
 How big is "a large GPU fleet"? We measured how fast H100, H200 and B200 GPUs sieve, the slow step of
 the factoring algorithm, and asked what it takes to break one key in a month. About 1,400 eight-GPU
 H100 servers, rented for about $19M. Faster GPUs do not make it cheaper: a B200 server sieves 1.45 times
@@ -71,8 +92,7 @@ But four things have changed:
   a leaked email is genuine. Mail signed today with a 1024-bit key can be forged, or denied, once
   that key falls.
 
-Rotating to 2048 bits is a DNS change and a click in your mail provider. It costs less than
-reading this post.
+Rotating to 2048 bits is a DNS change and a click in your mail provider.
 
 Two smaller findings are urgent today. 380 domains publish keys of 512 bits or less, which
 can be factored for about a hundred dollars. And 99 domains publish keys made by the 2008
@@ -145,5 +165,13 @@ rotation fixes every customer at once.
 We factored no keys, sent no test mail, and looked only at public DNS records, the same
 lookups any receiving mail server makes. We publish totals and provider names, not the list of
 domains.
+
+Before publishing we told the providers whose keys are shared (Mailchimp through Intuit's
+disclosure programme, Brevo, Microsoft, Postmark, and the platform
+behind the shared SendGrid key) and the owners of the domains with
+Debian-weak keys. The numbers describe public DNS in December 2026; keys change every day, so a
+domain may have fixed its record since. The checker and the figures are a measurement, not a
+security audit or legal advice, and come without warranty. If something here is wrong about your
+domain or your service, write to us and we will correct it.
 
 The [paper, code and aggregate data](https://github.com/SuperDuperAi/dkim-census-2026) are open. Questions: info@superduperai.co.

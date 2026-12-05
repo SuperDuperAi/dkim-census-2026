@@ -70,7 +70,7 @@ def test_embargo_linter_catches_planted_name(tmp_path):
     doc = tmp_path / "x.md"
     doc.write_text("see https://github.com/SuperDuperAi/x and github.com/SuperDuperAi/y\nTwitter publishes the key\n")
     assert cp.main([str(doc)], today=datetime.date(2026, 12, 1)) == 1  # brand word caught, URL ignored
-    assert cp.main([str(doc)], today=datetime.date(2027, 1, 1)) == 0   # after PUBLIC_DATE
+    assert cp.main([str(doc)], today=datetime.date(2027, 1, 1)) == 1   # never lifts after PUBLIC_DATE
 
 
 def test_mail_check_embedded_selectors_match_file():

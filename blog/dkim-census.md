@@ -4,6 +4,8 @@ author: Rustam Salavatov, SuperDuperAI Corp. (a public benefit corporation), USA
 date: 2026-12
 ---
 
+**[Check your domain](https://superduperai.co/tools/email-check/)** · [Paper (PDF)](https://zenodo.org/records/24826883) · [Code and data on GitHub](https://github.com/SuperDuperAi/dkim-census-2026) · DOI [10.5281/zenodo.24826883](https://doi.org/10.5281/zenodo.24826883)
+
 This week everyone asked whether AI had just broken RSA. It hasn't. Nothing published in
 November or December factors a 1024-bit key. But the question sent us looking for the place
 where old RSA keys still matter most, and the answer was email.

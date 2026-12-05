@@ -1,5 +1,7 @@
 # How many 1024-bit DKIM keys are left? A December 2026 census
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24826883.svg)](https://doi.org/10.5281/zenodo.24826883) [![Check your domain](https://img.shields.io/badge/check%20your%20domain-superduperai.co-2ea44f)](https://superduperai.co/tools/email-check/) [![Blog post](https://img.shields.io/badge/blog-the%20census%20in%203%20minutes-blue)](https://superduperai.co/blog/dkim-census-2026/)
+
 **SuperDuperAI Corp. (a public benefit corporation), USA** · Rustam Salavatov · December 2026 · [paper (PDF)](paper/main.pdf)
 
 ## In one paragraph
